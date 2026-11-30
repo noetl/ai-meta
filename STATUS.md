@@ -5,7 +5,7 @@ History lives in the [ai-meta wiki's Sessions Log](https://github.com/noetl/ai-m
 open work lives in the [`ai-task` issue queue](https://github.com/noetl/ai-meta/issues?q=is%3Aopen+label%3Aai-task).
 This file is the short answer to *"what is in flight right now."*
 
-**Last updated:** 2026-11-30 — **prod is still server v3.165.2** (wiki Home, verified 2026-11-22). Server **v3.165.3**, cli **v6.4.4**, and tools **v4.7.3** are released, not deployed.
+**Last updated:** 2026-11-30 — **prod is still server v3.165.2** (wiki Home, verified 2026-11-22). Released today and **not deployed**: server **v3.165.3** and **v3.165.4**, cli **v6.4.4** and **v6.4.5**, tools **v4.7.3**, gateway **v3.22.2**.
 
 ## 2026-11-30 — releases, pointer bump, hub
 
@@ -15,13 +15,13 @@ Source for **deployed** prod versions: [ai-meta wiki Home](https://github.com/no
 
 | component | deployed (prod) | latest released | notes |
 | :-- | :-- | :-- | :-- |
-| server | **v3.165.2** (digest `3d5e6959`, pod started 2026-11-19 12:39Z) | **v3.165.3** (tag on `5e6337e`, 8:11:08 AM PT) | v3.165.3 carries [server#597](https://github.com/noetl/server/pull/597) (config-empty-env / Nov 16 outage fix) and [server#606](https://github.com/noetl/server/pull/606) tests. `release-server` succeeded 8:26:34 AM PT. **Not deployed.** |
-| EHDB library (in the server) | **v0.15.1** | v0.15.1 | Unchanged. ehdb main itself is at `4b24578`; latest ehdb tag is still v0.15.1. |
+| server | **v3.165.2** (digest `3d5e6959`, pod started 2026-11-19 12:39Z) | **v3.165.4** (tag on `9b2d41c`, 9:51:03 AM PT) | v3.165.3 (`5e6337e`, 8:11:08 AM PT) carries [server#597](https://github.com/noetl/server/pull/597) (config-empty-env / Nov 16 outage fix) and [server#606](https://github.com/noetl/server/pull/606) tests. v3.165.4 is [server#607](https://github.com/noetl/server/pull/607) / [#546](https://github.com/noetl/server/issues/546) (64-bit `user_id`). **Not deployed.** |
+| EHDB library (in the server) | **v0.15.1** | v0.15.1 | Unchanged in the server pin. ehdb `main` is `7ee0b801` after [ehdb#443](https://github.com/noetl/ehdb/pull/443) (`test(feed):`, no v0.15.2). The `CI` check on that merge is green. Latest ehdb tag is still v0.15.1. |
 | workers | cmdbus-writer + system ×2 **v6.11.9** `f866f614`; user pool **v6.19.0** `0bdd9a47`; auth pool **v6.18.0** `e5b1d72c` | tag **v6.19.1** (2026-11-18); `main` is `c8c6a73` (#409 CI, no newer tag) | Pools still on the wiki Home versions, not v6.19.1. |
 | ehgraph | embedded in the server at git **`f200516`** (crate 0.1.0, untagged) | same SHA is current `noetl/ehgraph` `main` | |
-| cli | (not re-verified against prod this cycle) | **v6.4.4** on `f4fde99`, 7:53:01 AM PT | [cli#119](https://github.com/noetl/cli/pull/119). `release-cli` succeeded 8:15:38 AM PT; apt and homebrew-tap already have the 6.4.4 commits. |
-| tools | (not re-verified against prod this cycle) | **v4.7.3** on `7dbd218`, 7:53:04 AM PT | [tools#125](https://github.com/noetl/tools/pull/125). `release-tools` succeeded. |
-| gateway | (not re-verified this cycle) | **v3.22.1** | Pointer bumps to `4f28453`. |
+| cli | (not re-verified against prod this cycle) | **v6.4.5** on `8b6b410`, 10:15:41 AM PT | [cli#120](https://github.com/noetl/cli/pull/120) (`not` / `not in`, quote-aware split). Also [v6.4.4](https://github.com/noetl/cli/releases/tag/v6.4.4) on `f4fde99` at 7:53:01 AM PT ([cli#119](https://github.com/noetl/cli/pull/119)). apt and homebrew-tap still have the 6.4.4 commits (6.4.5 not bumped here). |
+| tools | (not re-verified against prod this cycle) | **v4.7.3** on `7dbd218`, 7:53:04 AM PT | [tools#125](https://github.com/noetl/tools/pull/125). Unchanged since [#599](https://github.com/noetl/ai-meta/pull/599). |
+| gateway | (not re-verified this cycle) | **v3.22.2** on `574f30ae`, 10:17:24 AM PT | [gateway#70](https://github.com/noetl/gateway/pull/70): 64-bit `user_id`, matching server#607 / #546. Previous tag v3.22.1 `4f28453`. **Not deployed.** |
 
 ### Today's merges (30 Nov 2026, PT)
 
@@ -29,22 +29,25 @@ Source for **deployed** prod versions: [ai-meta wiki Home](https://github.com/no
 - **tools#125** squash-merged 7:52:38 AM PT; [tools#122](https://github.com/noetl/tools/issues/122) auto-closed. Step timeout is honored on a parked await.
 - **server#606** squash-merged 8:02:25 AM PT at `b2d6dd9` (`test:` prefix, no version bump; tests for #449).
 - **server#597** brought up to date with a merge commit of `main` (no rebase / force-push), then squash-merged 8:10:01 AM PT at `5e6337e`. Cuts **v3.165.3**.
-- Overnight on Nov 29: server [#300](https://github.com/noetl/server/issues/300) and [#449](https://github.com/noetl/server/issues/449) closed as completed. server.wiki `master` is `7970135` (fast-forward from `e0d8938`).
+- Overnight on Nov 29: server [#300](https://github.com/noetl/server/issues/300) and [#449](https://github.com/noetl/server/issues/449) closed as completed.
+- **ai-meta#599** merged 9:50:19 AM PT at `78c2f351`. [ai-meta#594](https://github.com/noetl/ai-meta/issues/594) closed 9:50:21 AM PT.
+- **server#607** squash-merged 9:50:26 AM PT at `9b2d41c`. [server#546](https://github.com/noetl/server/issues/546) auto-closed. Cuts **v3.165.4**.
+- **ehdb#443** squash-merged 9:50:37 AM PT at `7ee0b801` (`test(feed):`, no new tag). `CI` on that merge succeeded.
+- **cli#120** squash-merged 10:15:06 AM PT at `e0da89f`. Cuts **v6.4.5** (tag on `8b6b410`, 10:15:41 AM PT). Follow-up to #119; no additional issue to close.
+- **gateway#70** squash-merged 10:16:43 AM PT at `a867577`. Cuts **v3.22.2** (tag on `574f30ae`, 10:17:24 AM PT). Gateway side of #546.
 
-### Pointer bumps in the open ai-meta PR
+### Pointer bumps after #599
 
-19 submodule pins that were behind `main`/`master` are updated in this change (including `noetl.ai`, readable over SSH as kadyapam). In sync and left alone: gui, noetl, travel, doctor, book, catalog, signal-mesh, and the wikis for noetl, ops, travel, gateway, doctor, e2e, gui, apt, ehdb, and signal-mesh. The PR must be merged by the owner; it is not merged as part of this work. [ai-meta#594](https://github.com/noetl/ai-meta/issues/594) stays open until that merge.
+[#599](https://github.com/noetl/ai-meta/pull/599) is on `main`. This follow-up bumps only the pins that moved after that merge: cli (v6.4.5), server (v3.165.4), ehdb (`7ee0b801`), gateway (v3.22.2), and the wikis updated for today's changes (cli, server, tools, gateway, e2e, ai-meta). Owner merges `main`. AGENTS.md is not changed.
 
-### ehdb red CI
+### ehdb CI
 
-The required `rust` check on ehdb `main` (`4b24578`) is failing on `read_hard_ceiling`. Diagnosis: a flaky test, two cases sharing `EHDB_READ_HARD_CEILING_MS` across threads — not a production-code regression from #442/#424. Test-only PR [ehdb#443](https://github.com/noetl/ehdb/pull/443) is open and not merged (`test(feed):`, will not cut v0.15.2). AMD box runs under load did not reproduce the flake (0/100 unpatched, 0/100 patched).
+[ehdb#443](https://github.com/noetl/ehdb/pull/443) landed. The required `CI` check on ehdb `main` `7ee0b801` succeeded (run 46477789624). Latest tag remains v0.15.1.
 
 ### Open owner decisions
 
-- Merge this ai-meta pointer + status/memory PR.
-- Close [ai-meta#594](https://github.com/noetl/ai-meta/issues/594) only after that merge (tools 4.7.2/4.7.3 + cli 6.4.4 pointers).
-- Merge [ehdb#443](https://github.com/noetl/ehdb/pull/443).
-- [server#546](https://github.com/noetl/server/issues/546) (`user_id` decoded as i32) — code fix is in progress, not landed.
+- Merge this follow-up ai-meta pointer + status/memory PR.
+- Whether to deploy server v3.165.4 and gateway v3.22.2 (prod is still server v3.165.2).
 - Whether to make the server `test` check required on `main`.
 - server [#434](https://github.com/noetl/server/issues/434) and [#203](https://github.com/noetl/server/issues/203).
 - cli license mismatch (LICENSE is Apache-2.0; manifests/README still say MIT) — confirm Apache-2.0 and OK to open a chore PR.

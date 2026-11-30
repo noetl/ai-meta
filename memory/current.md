@@ -5,20 +5,21 @@
 > **Prod versions:** read the [ai-meta wiki Home](https://github.com/noetl/ai-meta/wiki).
 > Last verified against prod on 2026-11-22: server **v3.165.2**, EHDB library
 > **v0.15.1**, workers **v6.11.9** / **v6.19.0** / **v6.18.0**, embedded ehgraph
-> `f200516`. Server **v3.165.3**, cli **v6.4.4**, and tools **v4.7.3** were
-> released 2026-11-30 and are **not deployed**.
+> `f200516`. Released 2026-11-30 and **not deployed**: server **v3.165.3** and
+> **v3.165.4**, cli **v6.4.4** and **v6.4.5**, tools **v4.7.3**, gateway **v3.22.2**.
 >
 > **Hub:** NOETL AI Meta coordinates the 20 NoETL repo bots (hub-and-spoke) and
 > keeps the task queue. **Routing:** code on the Mac Studio via Codex/Claude;
 > amd64 compile and test on the AMD box MS-A2; arm64 on the Mac; GitHub Actions
 > for lightweight checks only.
 >
-> **In flight:** an ai-meta PR bumps 19 lagging submodule pointers and refreshes
-> this file plus `STATUS.md` (owner merges `main`). [ehdb#443](https://github.com/noetl/ehdb/pull/443)
-> (test-only flake fix for the red `rust` check on ehdb main) is open, not merged.
-> [server#546](https://github.com/noetl/server/issues/546) (`user_id` as i32) has a
-> fix in progress. Close [ai-meta#594](https://github.com/noetl/ai-meta/issues/594)
-> only after the pointer-bump PR is merged.
+> **Landed after [ai-meta#599](https://github.com/noetl/ai-meta/pull/599)** (merged;
+> [#594](https://github.com/noetl/ai-meta/issues/594) is closed): [cli#120](https://github.com/noetl/cli/pull/120)
+> → [v6.4.5](https://github.com/noetl/cli/releases/tag/v6.4.5); [server#607](https://github.com/noetl/server/pull/607)
+> → [v3.165.4](https://github.com/noetl/server/releases/tag/v3.165.4) and [#546](https://github.com/noetl/server/issues/546)
+> closed; [gateway#70](https://github.com/noetl/gateway/pull/70) → [v3.22.2](https://github.com/noetl/gateway/releases/tag/v3.22.2);
+> [ehdb#443](https://github.com/noetl/ehdb/pull/443) merged (test-only, CI green, no new tag).
+> A follow-up ai-meta PR bumps those pointers plus today's wiki edits; the owner merges `main`.
 >
 > The 2026-08-29 handoff at
 > [`docs/handoff/HANDOFF-2026-08-29.md`](../docs/handoff/HANDOFF-2026-08-29.md)
