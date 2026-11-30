@@ -1,12 +1,28 @@
 # Current Memory
 
-> ## ▶ START HERE — session handoff, 2026-08-29
+> ## ▶ START HERE — 2026-11-30
 >
-> **[`docs/handoff/HANDOFF-2026-08-29.md`](../docs/handoff/HANDOFF-2026-08-29.md)**
-> is the current state snapshot: prod recovered (#311 pgbouncer fixed durably via
-> Secret Manager CSI), the catalog programme (steps 1–3 + backfill, PRs
-> `noetl/worker#289` + `noetl/server#371` open and inert), open decisions, and the
-> traps that will bite. Read it before touching prod or the catalog work.
+> **Prod versions:** read the [ai-meta wiki Home](https://github.com/noetl/ai-meta/wiki).
+> Last verified against prod on 2026-11-22: server **v3.165.2**, EHDB library
+> **v0.15.1**, workers **v6.11.9** / **v6.19.0** / **v6.18.0**, embedded ehgraph
+> `f200516`. Server **v3.165.3**, cli **v6.4.4**, and tools **v4.7.3** were
+> released 2026-11-30 and are **not deployed**.
+>
+> **Hub:** NOETL AI Meta coordinates the 20 NoETL repo bots (hub-and-spoke) and
+> keeps the task queue. **Routing:** code on the Mac Studio via Codex/Claude;
+> amd64 compile and test on the AMD box MS-A2; arm64 on the Mac; GitHub Actions
+> for lightweight checks only.
+>
+> **In flight:** an ai-meta PR bumps 19 lagging submodule pointers and refreshes
+> this file plus `STATUS.md` (owner merges `main`). [ehdb#443](https://github.com/noetl/ehdb/pull/443)
+> (test-only flake fix for the red `rust` check on ehdb main) is open, not merged.
+> [server#546](https://github.com/noetl/server/issues/546) (`user_id` as i32) has a
+> fix in progress. Close [ai-meta#594](https://github.com/noetl/ai-meta/issues/594)
+> only after the pointer-bump PR is merged.
+>
+> The 2026-08-29 handoff at
+> [`docs/handoff/HANDOFF-2026-08-29.md`](../docs/handoff/HANDOFF-2026-08-29.md)
+> is historical. Older snapshots below this block are also historical.
 >
 > Pointer lives here because `CLAUDE.md` step 4 makes a fresh session read
 > `memory/current.md` — a handoff nothing loads is a document, not a handoff.
