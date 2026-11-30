@@ -5,9 +5,62 @@ History lives in the [ai-meta wiki's Sessions Log](https://github.com/noetl/ai-m
 open work lives in the [`ai-task` issue queue](https://github.com/noetl/ai-meta/issues?q=is%3Aopen+label%3Aai-task).
 This file is the short answer to *"what is in flight right now."*
 
-**Last updated:** 2026-11-13 — **prod server v3.161.2**
+**Last updated:** 2026-11-30 — **prod is still server v3.165.2** (wiki Home, verified 2026-11-22). Server **v3.165.3**, cli **v6.4.4**, and tools **v4.7.3** are released, not deployed.
+
+## 2026-11-30 — releases, pointer bump, hub
+
+Source for **deployed** prod versions: [ai-meta wiki Home](https://github.com/noetl/ai-meta/wiki), last verified against prod on 2026-11-22. Do not treat a newer GitHub release as running in prod until wiki Home (or a fresh prod read) says so.
+
+### Deployed vs released
+
+| component | deployed (prod) | latest released | notes |
+| :-- | :-- | :-- | :-- |
+| server | **v3.165.2** (digest `3d5e6959`, pod started 2026-11-19 12:39Z) | **v3.165.3** (tag on `5e6337e`, 8:11:08 AM PT) | v3.165.3 carries [server#597](https://github.com/noetl/server/pull/597) (config-empty-env / Nov 16 outage fix) and [server#606](https://github.com/noetl/server/pull/606) tests. `release-server` succeeded 8:26:34 AM PT. **Not deployed.** |
+| EHDB library (in the server) | **v0.15.1** | v0.15.1 | Unchanged. ehdb main itself is at `4b24578`; latest ehdb tag is still v0.15.1. |
+| workers | cmdbus-writer + system ×2 **v6.11.9** `f866f614`; user pool **v6.19.0** `0bdd9a47`; auth pool **v6.18.0** `e5b1d72c` | tag **v6.19.1** (2026-11-18); `main` is `c8c6a73` (#409 CI, no newer tag) | Pools still on the wiki Home versions, not v6.19.1. |
+| ehgraph | embedded in the server at git **`f200516`** (crate 0.1.0, untagged) | same SHA is current `noetl/ehgraph` `main` | |
+| cli | (not re-verified against prod this cycle) | **v6.4.4** on `f4fde99`, 7:53:01 AM PT | [cli#119](https://github.com/noetl/cli/pull/119). `release-cli` succeeded 8:15:38 AM PT; apt and homebrew-tap already have the 6.4.4 commits. |
+| tools | (not re-verified against prod this cycle) | **v4.7.3** on `7dbd218`, 7:53:04 AM PT | [tools#125](https://github.com/noetl/tools/pull/125). `release-tools` succeeded. |
+| gateway | (not re-verified this cycle) | **v3.22.1** | Pointer bumps to `4f28453`. |
+
+### Today's merges (30 Nov 2026, PT)
+
+- **cli#119** squash-merged 7:52:24 AM PT; [cli#112](https://github.com/noetl/cli/issues/112) auto-closed. Compound `when:` `and`/`or` no longer fires when false.
+- **tools#125** squash-merged 7:52:38 AM PT; [tools#122](https://github.com/noetl/tools/issues/122) auto-closed. Step timeout is honored on a parked await.
+- **server#606** squash-merged 8:02:25 AM PT at `b2d6dd9` (`test:` prefix, no version bump; tests for #449).
+- **server#597** brought up to date with a merge commit of `main` (no rebase / force-push), then squash-merged 8:10:01 AM PT at `5e6337e`. Cuts **v3.165.3**.
+- Overnight on Nov 29: server [#300](https://github.com/noetl/server/issues/300) and [#449](https://github.com/noetl/server/issues/449) closed as completed. server.wiki `master` is `7970135` (fast-forward from `e0d8938`).
+
+### Pointer bumps in the open ai-meta PR
+
+19 submodule pins that were behind `main`/`master` are updated in this change (including `noetl.ai`, readable over SSH as kadyapam). In sync and left alone: gui, noetl, travel, doctor, book, catalog, signal-mesh, and the wikis for noetl, ops, travel, gateway, doctor, e2e, gui, apt, ehdb, and signal-mesh. The PR must be merged by the owner; it is not merged as part of this work. [ai-meta#594](https://github.com/noetl/ai-meta/issues/594) stays open until that merge.
+
+### ehdb red CI
+
+The required `rust` check on ehdb `main` (`4b24578`) is failing on `read_hard_ceiling`. Diagnosis: a flaky test, two cases sharing `EHDB_READ_HARD_CEILING_MS` across threads — not a production-code regression from #442/#424. Test-only PR [ehdb#443](https://github.com/noetl/ehdb/pull/443) is open and not merged (`test(feed):`, will not cut v0.15.2). AMD box runs under load did not reproduce the flake (0/100 unpatched, 0/100 patched).
+
+### Open owner decisions
+
+- Merge this ai-meta pointer + status/memory PR.
+- Close [ai-meta#594](https://github.com/noetl/ai-meta/issues/594) only after that merge (tools 4.7.2/4.7.3 + cli 6.4.4 pointers).
+- Merge [ehdb#443](https://github.com/noetl/ehdb/pull/443).
+- [server#546](https://github.com/noetl/server/issues/546) (`user_id` decoded as i32) — code fix is in progress, not landed.
+- Whether to make the server `test` check required on `main`.
+- server [#434](https://github.com/noetl/server/issues/434) and [#203](https://github.com/noetl/server/issues/203).
+- cli license mismatch (LICENSE is Apache-2.0; manifests/README still say MIT) — confirm Apache-2.0 and OK to open a chore PR.
+- [cli#106](https://github.com/noetl/cli/pull/106) (instance enroll/push): rebase and review; pairs with server #567–#569; would cut cli 6.5.0; security gaps noted (no TLS on the push listener, early-return bearer compare, `--token` in shell history).
+- [tools#124](https://github.com/noetl/tools/pull/124) and [tools#115](https://github.com/noetl/tools/pull/115) need rebase; do not close them.
+- [gateway#69](https://github.com/noetl/gateway/pull/69) (Stripe ingress, CI green, no reviews) and [gateway#66](https://github.com/noetl/gateway/pull/66) (conflicts with `main`).
+- Close [travel#185](https://github.com/noetl/travel/issues/185) (already fixed by travel#188).
+- Held from Root triage: worker#316, worker#408, noetl#84, catalog PR #28, travel PR #190, ops PR #395.
+
+### Hub and routing
+
+NOETL AI Meta coordinates the 20 repo bots (hub-and-spoke); the hub keeps the task queue. Routing: code on the Mac Studio via Codex/Claude; amd64 compile and test on the AMD box MS-A2 (`kadyapam@10.50.0.89`); arm64 on the Mac; GitHub Actions for lightweight checks only.
 
 ## ✅ 2026-11-13 — prod server v3.156.2 → v3.161.2 (cancel fixes)
+
+> Historical. Prod has since moved on; the current deployed server is **v3.165.2** per wiki Home (verified 2026-11-22), not v3.161.2. See the 2026-11-30 section above.
 
 | | |
 | :-- | :-- |
