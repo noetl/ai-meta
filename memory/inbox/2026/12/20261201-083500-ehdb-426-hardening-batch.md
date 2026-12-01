@@ -75,3 +75,14 @@ Owner direction t21u (Nov 30, 11:28 PM PT): Claude writes, Codex validates until
 - Owner t29u: from now on Claude Code runs use Sonnet (`--model sonnet`).
 
 - ehdb.wiki Sessions-Log: c299fe8
+
+## Update 2026-12-01 2:05 PM PT: follow-ups (Claude Sonnet writes / Grok validates)
+
+- [noetl/worker#412](https://github.com/noetl/worker/pull/412): the `tier-concurrency` self-check read-back is now paged. The old "0 sequences" result was the single 1,000-record scan window.
+- [ehdb#457](https://github.com/noetl/ehdb/pull/457) (stacked on #455): NaN-safe cosine.
+- [ehdb#458](https://github.com/noetl/ehdb/pull/458) (stacked on #453): `cargo doc --workspace -D warnings` from 80 errors to 0.
+- MSRV: the declared 1.82 can't build the locked graph. The real floor is 1.85, plus 1.88 for ehdb-gossip. The owner decides whether to raise it or pin dependencies.
+- All Claude (Sonnet) + Grok consensus. The 14-PR integration passes with 1,377 / 0 tests. Kind runs 6.11.9-ehdb426d, and the concurrency check now reports real numbers.
+- Details: https://github.com/noetl/ehdb/issues/426
+
+- ehdb.wiki Sessions-Log: e994546
