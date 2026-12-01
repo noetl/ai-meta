@@ -18,15 +18,27 @@ Owner direction t21u (Nov 30, 11:28 PM PT): Claude writes, Codex validates until
 - **AMD** (base d9a2256): each PR passes fmt and clippy `-D warnings`. All 8 together pass `cargo test --workspace`: 1,358 passed, 0 failed.
 - **Kind** (AMD box, local only): image `localhost/noetl-worker:6.11.9-ehdb426` is worker v6.11.9 with `[patch]` setting ehdb to main + the 8 PRs. It runs on sts/noetl-cmdbus-writer, deploy/noetl-worker-rust and deploy/noetl-worker-system-pool. Rollback image: `6.11.9-pb1`.
   - ehdb-selfcheck suite, system, rag and eventlog all pass.
-  - tier-concurrency: 0 shed failures, against 6 and 5 on the old image.
+  - tier-concurrency: no regression. Shedding right after a pod start shows up on both images (old 6 and 5; new 0, 0, 7 and 0), so it is noise, not an improvement.
   - Playbook smoke: 7/8, the same as baseline (iterator_save_test was already failing on DB credentials).
 - **Findings:**
   - On main, `ehdb-reference` `torn_tail_on_the_wire` was flaky (4 of 5 runs failed on AMD); #448 fixes it.
   - With the current lock, in-repo builds need ≥1.85 (edition-2024 indexmap, hashbrown and clap), although the workspace declares 1.82.
   - Worker `tier_store.rs:714` always builds the local-reference driver, so the durable_segment flag has no effect there (#254).
 
+## Update (Dec 1, 11:50 AM PT): Codex rounds 2–3
+- Round 2 APPROVE: #445 `719826c`, #446 `b5f4529`, #450 `e9c3d2f`, #452 `8cbb64d`. All agreed are Codex-only, pending Claude, which is still logged out.
+- #449: round 2 asked for changes, so **5bb0fb6** was pushed:
+  - The permit is held until the stream is torn down.
+  - HTTP/2 `max_concurrent_streams` and keepalives are on.
+  - A loopback backpressure test fails on the old behaviour.
+  - The Codex author session aborted on a "cybersecurity risk" content flag. Grok finished the test; the prompt was not rephrased to get past the flag.
+  - **Round 3 is still REQUEST_CHANGES**: a client that stops reading but still answers PINGs keeps its permit. The 3-round limit is reached, so this is an owner design call (transport reset or connection teardown at the deadline).
+- AMD (base d9a2256): integration of all 8 passes the full workspace, **1,359 passed, 0 failed**.
+- Kind was redeployed as `localhost/noetl-worker:6.11.9-ehdb426b` (rollback `6.11.9-pb1`): worker ehdb tests 449 passed, selfchecks ok, smoke 7/8 (unchanged).
+- Docs: ehdb#426 comment https://github.com/noetl/ehdb/issues/426#issuecomment-7322686638; ehdb.wiki 37974a6.
+
 ## Actions
-- After 4:29 AM PT: run the Codex round-2 re-review of #445, #446, #449, #450 and #452. Run the Claude review once the owner has done `/login`.
+- Claude review once the owner has done `/login`. Owner decision on the #449 transport-level teardown.
 - Owner: merge decisions on #445–#452. Six cut patch releases, #451 cuts a minor (`feat:`), and #448 cuts none. Note that #450 refuses to replay a journal with a cross-tenant attach.
 - Owner design calls:
   - feed-face auth
@@ -34,7 +46,7 @@ Owner direction t21u (Nov 30, 11:28 PM PT): Claude writes, Codex validates until
   - refusing overlap at register time (ai-meta#520)
   - #254: wire durable_segment into tier_store, or declare it superseded by L0
   - an MSRV CI job
-- Kind still runs the `6.11.9-ehdb426` worker image. Roll back with `kubectl -n noetl set image` to `6.11.9-pb1` when done.
+- Kind still runs the `6.11.9-ehdb426` worker image. It now runs `6.11.9-ehdb426b`. Roll back with `kubectl -n noetl set image` to `6.11.9-pb1` when done.
 
 ## Repos
 - noetl/ehdb, noetl/worker (kind image only, nothing committed), noetl/ai-meta
