@@ -11,7 +11,7 @@ This file is the short answer to *"what is in flight right now."*
 
 [noetl/quantum](https://github.com/noetl/quantum) was not under `ai-meta/repos/`. This change adds:
 
-- `repos/quantum` — SSH remote `git@github.com:noetl/quantum.git`, gitlink pinned to current `main` `ef8d67c` (2026-12-02 7:10 PM PT; noetl/quantum#34 plus #35, #33 and #36).
+- `repos/quantum` — SSH remote `git@github.com:noetl/quantum.git`, gitlink pinned to current `main` `7b55299` (2026-12-02 7:45 PM PT; noetl/quantum#34, #35, #33, #36 and #37). Combined score stays labeled unconfirmed (owner t37s1).
 - `repos/quantum-wiki` — SSH remote `git@github.com:noetl/quantum.wiki.git`, `branch = master`, gitlink still pinned to `940e87a` (master has not moved).
 
 It is the NoETL entry for the Kaggle competition [Google Verifiable Quantum Circuit Compilation](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation). No other submodule pins are changed. The owner merges this PR; it is not merged as part of this work.

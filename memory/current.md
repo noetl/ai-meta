@@ -186,8 +186,10 @@ Only **one** umbrella remains open:
   Python) is the NoETL entry in the Kaggle competition
   [Google Quantum AI — Verifiable Quantum Circuit Compilation](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation).
   Registered as submodule 37 on 2026-12-02, pinned at current `main`
-  `ef8d67c` (2026-12-02 7:10 PM PT). That tip includes the portfolio
-  pipeline (noetl/quantum#34) and the later merges of #35, #33 and #36.
+  `7b55299` (2026-12-02 7:45 PM PT). That tip includes the portfolio
+  pipeline (noetl/quantum#34), docs/CI merges #35, #33 and #36, and
+  #37 (FR-006/007/008 closed from the official verifiers). The owner
+  accepted that the combined score stays labeled unconfirmed (t37s1).
 - Three tasks: `invsqrt`, `dqi`, and `dfthcsos`. Playbooks on this repo
   have not submitted. The only original-work Kaggle-measured gain on
   the official reference is invsqrt (notebook v9, about 0.385% below
@@ -202,9 +204,9 @@ Only **one** umbrella remains open:
   2027-01-20.
 - Wiki: <https://github.com/noetl/quantum/wiki> (`repos/quantum-wiki`,
   `master` at `940e87a`; unchanged, head has not moved).
-- Open issues as of 2026-12-02 7:10 PM PT: #3–#7, #9, #19. PRs #35,
-  #33 and #36 were squash-merged that evening (owner t36s1). Do not
-  submit or deploy without the owner.
+- Open issues as of 2026-12-02 7:45 PM PT: #3–#7, #9, #19. PRs #35,
+  #33, #36 and #37 were squash-merged that evening (owner t36s1,
+  t37s1). Do not submit or deploy without the owner.
 
 ### EHDB platform storage track
 
