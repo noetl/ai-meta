@@ -5,7 +5,16 @@ History lives in the [ai-meta wiki's Sessions Log](https://github.com/noetl/ai-m
 open work lives in the [`ai-task` issue queue](https://github.com/noetl/ai-meta/issues?q=is%3Aopen+label%3Aai-task).
 This file is the short answer to *"what is in flight right now."*
 
-**Last updated:** 2026-11-30 — **prod is still server v3.165.2** (wiki Home, verified 2026-11-22). Released today and **not deployed**: server **v3.165.3** and **v3.165.4**, cli **v6.4.4** and **v6.4.5**, tools **v4.7.3**, gateway **v3.22.2**.
+**Last updated:** 2026-12-02 — registered `repos/quantum` + `repos/quantum-wiki` ([#602](https://github.com/noetl/ai-meta/pull/602), now on main). Prod remains server v3.165.2 (wiki Home, verified 2026-11-22). Released 2026-11-30 and **not deployed**: server **v3.165.3** and **v3.165.4**, cli **v6.4.4** and **v6.4.5**, tools **v4.7.3**, gateway **v3.22.2**.
+
+## 2026-12-02 — register noetl/quantum
+
+[noetl/quantum](https://github.com/noetl/quantum) is under `ai-meta/repos/` as of [#602](https://github.com/noetl/ai-meta/pull/602):
+
+- `repos/quantum` — SSH remote `git@github.com:noetl/quantum.git`, gitlink pinned at merge to `7b55299` (2026-12-02 7:45 PM PT; noetl/quantum#34, #35, #33, #36 and #37). Combined score stays labeled unconfirmed (owner t37s1).
+- `repos/quantum-wiki` — SSH remote `git@github.com:noetl/quantum.wiki.git`, `branch = master`, gitlink pinned at merge to `940e87a` (master had not moved then).
+
+It is the NoETL entry for the Kaggle competition [Google Verifiable Quantum Circuit Compilation](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation).
 
 ## 2026-11-30 — releases, pointer bump, hub
 

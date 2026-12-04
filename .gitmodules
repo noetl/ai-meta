@@ -110,3 +110,10 @@
 [submodule "repos/book"]
 	path = repos/book
 	url = git@github.com:noetl/book.git
+[submodule "repos/quantum"]
+	path = repos/quantum
+	url = git@github.com:noetl/quantum.git
+[submodule "repos/quantum-wiki"]
+	path = repos/quantum-wiki
+	url = git@github.com:noetl/quantum.wiki.git
+	branch = master
