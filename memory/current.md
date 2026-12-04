@@ -1,25 +1,28 @@
 # Current Memory
 
-> ## ▶ START HERE — 2026-11-30
+> ## ▶ START HERE — 2026-12-04
 >
 > **Prod versions:** read the [ai-meta wiki Home](https://github.com/noetl/ai-meta/wiki).
 > Last verified against prod on 2026-11-22: server **v3.165.2**, EHDB library
 > **v0.15.1**, workers **v6.11.9** / **v6.19.0** / **v6.18.0**, embedded ehgraph
-> `f200516`. Released 2026-11-30 and **not deployed**: server **v3.165.3** and
-> **v3.165.4**, cli **v6.4.4** and **v6.4.5**, tools **v4.7.3**, gateway **v3.22.2**.
+> `f200516`. The ops prod-release ledger records later rolls of server
+> **v3.165.5** and worker **v6.19.2** (ops `7695b1b`, 2026-11-30); those were
+> not re-checked against serving pods here. Latest GitHub releases include
+> server **v3.165.5**, cli **v6.4.5**, tools **v4.7.3**, gateway **v3.22.2**,
+> worker **v6.19.2**.
 >
 > **Hub:** NOETL AI Meta coordinates the 20 NoETL repo bots (hub-and-spoke) and
 > keeps the task queue. **Routing:** code on the Mac Studio via Codex/Claude;
 > amd64 compile and test on the AMD box MS-A2; arm64 on the Mac; GitHub Actions
 > for lightweight checks only.
 >
-> **Landed after [ai-meta#599](https://github.com/noetl/ai-meta/pull/599)** (merged;
-> [#594](https://github.com/noetl/ai-meta/issues/594) is closed): [cli#120](https://github.com/noetl/cli/pull/120)
-> → [v6.4.5](https://github.com/noetl/cli/releases/tag/v6.4.5); [server#607](https://github.com/noetl/server/pull/607)
-> → [v3.165.4](https://github.com/noetl/server/releases/tag/v3.165.4) and [#546](https://github.com/noetl/server/issues/546)
-> closed; [gateway#70](https://github.com/noetl/gateway/pull/70) → [v3.22.2](https://github.com/noetl/gateway/releases/tag/v3.22.2);
-> [ehdb#443](https://github.com/noetl/ehdb/pull/443) merged (test-only, CI green, no new tag).
-> A follow-up ai-meta PR bumps those pointers plus today's wiki edits; the owner merges `main`.
+> **[ai-meta#602](https://github.com/noetl/ai-meta/pull/602)** (merged 2026-12-02)
+> registered `repos/quantum` and `repos/quantum-wiki`. This follow-up in
+> [#600](https://github.com/noetl/ai-meta/pull/600) fast-forwards drifted pins,
+> including quantum `02a8dade` ([#42](https://github.com/noetl/quantum/pull/42),
+> newer than `9b4142fd`) and quantum-wiki `022120f`, plus book `2746b3df`,
+> docs `51c7ca36`, noetl.ai `e5ce32ce`, server v3.165.5, worker v6.19.2,
+> cli#121, ehdb `d9a22561`, and apt/homebrew noetl 6.4.5. Owner merges `main`.
 >
 > The 2026-08-29 handoff at
 > [`docs/handoff/HANDOFF-2026-08-29.md`](../docs/handoff/HANDOFF-2026-08-29.md)
@@ -186,11 +189,13 @@ Only **one** umbrella remains open:
 - `repos/quantum` (<https://github.com/noetl/quantum>, public, Apache-2.0,
   Python) is the NoETL entry in the Kaggle competition
   [Google Quantum AI — Verifiable Quantum Circuit Compilation](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation).
-  Registered as submodule 37 on 2026-12-02, pinned at current `main`
-  `7b55299` (2026-12-02 7:45 PM PT). That tip includes the portfolio
-  pipeline (noetl/quantum#34), docs/CI merges #35, #33 and #36, and
-  #37 (FR-006/007/008 closed from the official verifiers). The owner
-  accepted that the combined score stays labeled unconfirmed (t37s1).
+  Registered as submodule 37 on 2026-12-02 ([ai-meta#602](https://github.com/noetl/ai-meta/pull/602)).
+  Current pin is `main` `02a8dade` (2026-12-04 8:50 AM PT,
+  [quantum#42](https://github.com/noetl/quantum/pull/42)). That tip includes
+  the portfolio pipeline (#34), docs/CI merges #35, #33 and #36, #37
+  (FR-006/007/008), original generators #38–#40, #41 (`9b4142fd`, dqi Omega
+  in-place), and #42 (invsqrt local 11.075x). The owner accepted that the
+  combined score stays labeled unconfirmed (t37s1).
 - Three tasks: `invsqrt`, `dqi`, and `dfthcsos`. Playbooks on this repo
   have not submitted. The only original-work Kaggle-measured gain on
   the official reference is invsqrt (notebook v9, about 0.385% below
@@ -204,10 +209,9 @@ Only **one** umbrella remains open:
   prize cutoff has passed; entry deadline 2027-01-13, final submission
   2027-01-20.
 - Wiki: <https://github.com/noetl/quantum/wiki> (`repos/quantum-wiki`,
-  `master` at `940e87a`; unchanged, head has not moved).
-- Open issues as of 2026-12-02 7:45 PM PT: #3–#7, #9, #19. PRs #35,
-  #33, #36 and #37 were squash-merged that evening (owner t36s1,
-  t37s1). Do not submit or deploy without the owner.
+  `master` at `022120f`, synced through #41 / `9b4142f`; #42 on `main` is
+  newer than that wiki sync).
+- Do not submit or deploy without the owner.
 
 ### EHDB platform storage track
 

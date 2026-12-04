@@ -5,7 +5,18 @@ History lives in the [ai-meta wiki's Sessions Log](https://github.com/noetl/ai-m
 open work lives in the [`ai-task` issue queue](https://github.com/noetl/ai-meta/issues?q=is%3Aopen+label%3Aai-task).
 This file is the short answer to *"what is in flight right now."*
 
-**Last updated:** 2026-12-02 — registered `repos/quantum` + `repos/quantum-wiki` ([#602](https://github.com/noetl/ai-meta/pull/602), now on main). Prod remains server v3.165.2 (wiki Home, verified 2026-11-22). Released 2026-11-30 and **not deployed**: server **v3.165.3** and **v3.165.4**, cli **v6.4.4** and **v6.4.5**, tools **v4.7.3**, gateway **v3.22.2**.
+**Last updated:** 2026-12-04 — pointer follow-up after merging `main` (#602) into [#600](https://github.com/noetl/ai-meta/pull/600). Last pod-verified prod versions are still the 2026-11-22 wiki Home read (server **v3.165.2**). The ops prod-release ledger records later rolls of server **v3.165.5** and worker **v6.19.2** (ops `7695b1b`, 2026-11-30); those were not re-checked against serving pods here. Latest GitHub releases also include cli **v6.4.5** (+ #121 on main), tools **v4.7.3**, gateway **v3.22.2**.
+
+## 2026-12-04 — pointer bumps after #602
+
+All of these are fast-forwards of pins that moved after #600 was opened (and after #602 registered quantum). Owner merges. AGENTS.md is not changed.
+
+- `repos/quantum` `7b55299` → `02a8dade` (current `main`, 2026-12-04 8:50 AM PT). Newer than the Q43 floor `9b4142fd` (#41); the tip is [quantum#42](https://github.com/noetl/quantum/pull/42) (invsqrt local 11.075x). Also carries #38–#41.
+- `repos/quantum-wiki` `940e87a` → `022120f` (current `master`; synced through #41 / `9b4142f`).
+- `repos/book` `2777082` → `2746b3df` (18 commits, through [book#117](https://github.com/noetl/book/pull/117)).
+- `repos/docs` `536d612` → `51c7ca36` ([docs#220](https://github.com/noetl/docs/pull/220) book nav link).
+- `repos/noetl.ai` `4ef8f26` → `e5ce32ce` ([noetl.ai#10](https://github.com/noetl/noetl.ai/pull/10) book nav link).
+- Also drifted since #600: `repos/cli` `8b6b410` (v6.4.5) → `24bdbe33` ([cli#121](https://github.com/noetl/cli/pull/121), Apache-2.0 metadata, no new tag); `repos/server` `9b2d41c` (v3.165.4) → `748c64d6` ([server#608](https://github.com/noetl/server/pull/608) / [v3.165.5](https://github.com/noetl/server/releases/tag/v3.165.5)); `repos/worker` `c8c6a73` → `e2d23f5f` ([worker#411](https://github.com/noetl/worker/pull/411) / [v6.19.2](https://github.com/noetl/worker/releases/tag/v6.19.2)); `repos/ehdb` `7ee0b801` → `d9a22561` ([ehdb#421](https://github.com/noetl/ehdb/pull/421) bench, still no tag past v0.15.1); `repos/ehdb-wiki` `e52e893` → `e994546f`; `repos/ops` `213bccc` → `7695b1b1` (prod ledger + runbooks); `repos/noetl-ops-wiki` `0c0bfb54` → `facd90df`; `repos/apt` `66ba67be` → `01e29f28` and `repos/homebrew-tap` `4b0bc632` → `4ef7474d` (both noetl 6.4.5).
 
 ## 2026-12-02 — register noetl/quantum
 
@@ -24,11 +35,11 @@ Source for **deployed** prod versions: [ai-meta wiki Home](https://github.com/no
 
 | component | deployed (prod) | latest released | notes |
 | :-- | :-- | :-- | :-- |
-| server | **v3.165.2** (digest `3d5e6959`, pod started 2026-11-19 12:39Z) | **v3.165.4** (tag on `9b2d41c`, 9:51:03 AM PT) | v3.165.3 (`5e6337e`, 8:11:08 AM PT) carries [server#597](https://github.com/noetl/server/pull/597) (config-empty-env / Nov 16 outage fix) and [server#606](https://github.com/noetl/server/pull/606) tests. v3.165.4 is [server#607](https://github.com/noetl/server/pull/607) / [#546](https://github.com/noetl/server/issues/546) (64-bit `user_id`). **Not deployed.** |
-| EHDB library (in the server) | **v0.15.1** | v0.15.1 | Unchanged in the server pin. ehdb `main` is `7ee0b801` after [ehdb#443](https://github.com/noetl/ehdb/pull/443) (`test(feed):`, no v0.15.2). The `CI` check on that merge is green. Latest ehdb tag is still v0.15.1. |
-| workers | cmdbus-writer + system ×2 **v6.11.9** `f866f614`; user pool **v6.19.0** `0bdd9a47`; auth pool **v6.18.0** `e5b1d72c` | tag **v6.19.1** (2026-11-18); `main` is `c8c6a73` (#409 CI, no newer tag) | Pools still on the wiki Home versions, not v6.19.1. |
+| server | **v3.165.2** (digest `3d5e6959`, pod started 2026-11-19 12:39Z; last pod-verified 2026-11-22) | **v3.165.5** (tag on `748c64d`, [server#608](https://github.com/noetl/server/pull/608), 2026-11-30 4:34 PM PT) | v3.165.3/v3.165.4 as in the 2026-11-30 section. The ops ledger (`7695b1b`) records a prod roll of v3.165.5; that roll was not re-checked against serving pods in this change. |
+| EHDB library (in the server) | **v0.15.1** | v0.15.1 | Unchanged in the server pin. ehdb `main` is now `d9a22561` (includes [ehdb#443](https://github.com/noetl/ehdb/pull/443) and [ehdb#421](https://github.com/noetl/ehdb/pull/421); `test:`/`bench:`, no tag past v0.15.1). |
+| workers | cmdbus-writer + system ×2 **v6.11.9** `f866f614`; user pool **v6.19.0** `0bdd9a47`; auth pool **v6.18.0** `e5b1d72c` (wiki Home, 2026-11-22) | tag **v6.19.2** on `e2d23f5` ([worker#411](https://github.com/noetl/worker/pull/411), 2026-11-30 2:56 PM PT) | The ops ledger records a prod roll of 6.19.2; not re-checked against pods here. Previous tag v6.19.1. |
 | ehgraph | embedded in the server at git **`f200516`** (crate 0.1.0, untagged) | same SHA is current `noetl/ehgraph` `main` | |
-| cli | (not re-verified against prod this cycle) | **v6.4.5** on `8b6b410`, 10:15:41 AM PT | [cli#120](https://github.com/noetl/cli/pull/120) (`not` / `not in`, quote-aware split). Also [v6.4.4](https://github.com/noetl/cli/releases/tag/v6.4.4) on `f4fde99` at 7:53:01 AM PT ([cli#119](https://github.com/noetl/cli/pull/119)). apt and homebrew-tap still have the 6.4.4 commits (6.4.5 not bumped here). |
+| cli | (not re-verified against prod this cycle) | **v6.4.5** on `8b6b410`, 10:15:41 AM PT; `main` is `24bdbe33` ([cli#121](https://github.com/noetl/cli/pull/121), chore, no new tag) | [cli#120](https://github.com/noetl/cli/pull/120). apt `01e29f28` and homebrew-tap `4ef7474d` publish noetl 6.4.5. |
 | tools | (not re-verified against prod this cycle) | **v4.7.3** on `7dbd218`, 7:53:04 AM PT | [tools#125](https://github.com/noetl/tools/pull/125). Unchanged since [#599](https://github.com/noetl/ai-meta/pull/599). |
 | gateway | (not re-verified this cycle) | **v3.22.2** on `574f30ae`, 10:17:24 AM PT | [gateway#70](https://github.com/noetl/gateway/pull/70): 64-bit `user_id`, matching server#607 / #546. Previous tag v3.22.1 `4f28453`. **Not deployed.** |
 
@@ -47,19 +58,19 @@ Source for **deployed** prod versions: [ai-meta wiki Home](https://github.com/no
 
 ### Pointer bumps after #599
 
-[#599](https://github.com/noetl/ai-meta/pull/599) is on `main`. This follow-up bumps only the pins that moved after that merge: cli (v6.4.5), server (v3.165.4), ehdb (`7ee0b801`), gateway (v3.22.2), and the wikis updated for today's changes (cli, server, tools, gateway, e2e, ai-meta). Owner merges `main`. AGENTS.md is not changed.
+[#599](https://github.com/noetl/ai-meta/pull/599) is on `main`. The first #600 commit bumped the pins that had moved right after that merge (cli v6.4.5, server v3.165.4, ehdb `7ee0b801`, gateway v3.22.2, and the 2026-11-30 wiki heads). After merging #602 from `main`, a second commit fast-forwards the pins that drifted later (see the 2026-12-04 section above). Owner merges `main`. AGENTS.md is not changed.
 
 ### ehdb CI
 
-[ehdb#443](https://github.com/noetl/ehdb/pull/443) landed. The required `CI` check on ehdb `main` `7ee0b801` succeeded (run 46477789624). Latest tag remains v0.15.1.
+[ehdb#443](https://github.com/noetl/ehdb/pull/443) landed. The required `CI` check on ehdb `main` `7ee0b801` succeeded (run 46477789624). `main` is now `d9a22561`. Latest tag remains v0.15.1.
 
 ### Open owner decisions
 
 - Merge this follow-up ai-meta pointer + status/memory PR.
-- Whether to deploy server v3.165.4 and gateway v3.22.2 (prod is still server v3.165.2).
+- Confirm current prod versions (last pod-verified server v3.165.2 on 2026-11-22; ops ledger later records v3.165.5 and worker 6.19.2). Gateway v3.22.2 remains a separate deploy question.
 - Whether to make the server `test` check required on `main`.
 - server [#434](https://github.com/noetl/server/issues/434) and [#203](https://github.com/noetl/server/issues/203).
-- cli license mismatch (LICENSE is Apache-2.0; manifests/README still say MIT) — confirm Apache-2.0 and OK to open a chore PR.
+- cli license mismatch: landed as [cli#121](https://github.com/noetl/cli/pull/121) (`24bdbe33`, 2026-11-30 1:34 PM PT, `chore:`, no new tag).
 - [cli#106](https://github.com/noetl/cli/pull/106) (instance enroll/push): rebase and review; pairs with server #567–#569; would cut cli 6.5.0; security gaps noted (no TLS on the push listener, early-return bearer compare, `--token` in shell history).
 - [tools#124](https://github.com/noetl/tools/pull/124) and [tools#115](https://github.com/noetl/tools/pull/115) need rebase; do not close them.
 - [gateway#69](https://github.com/noetl/gateway/pull/69) (Stripe ingress, CI green, no reviews) and [gateway#66](https://github.com/noetl/gateway/pull/66) (conflicts with `main`).
