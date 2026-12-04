@@ -16,13 +16,11 @@
 > amd64 compile and test on the AMD box MS-A2; arm64 on the Mac; GitHub Actions
 > for lightweight checks only.
 >
-> **[ai-meta#602](https://github.com/noetl/ai-meta/pull/602)** (merged 2026-12-02)
-> registered `repos/quantum` and `repos/quantum-wiki`. This follow-up in
-> [#600](https://github.com/noetl/ai-meta/pull/600) fast-forwards drifted pins,
-> including quantum `02a8dade` ([#42](https://github.com/noetl/quantum/pull/42),
-> newer than `9b4142fd`) and quantum-wiki `022120f`, plus book `2746b3df`,
-> docs `51c7ca36`, noetl.ai `e5ce32ce`, server v3.165.5, worker v6.19.2,
-> cli#121, ehdb `d9a22561`, and apt/homebrew noetl 6.4.5. Owner merges `main`.
+> **[ai-meta#600](https://github.com/noetl/ai-meta/pull/600)** and
+> [#601](https://github.com/noetl/ai-meta/pull/601) are on `main` (`6228230b`,
+> 2026-12-04 10:34 AM PT). [quantum#43](https://github.com/noetl/quantum/pull/43)
+> landed at `617a6e7f`. Current pins: quantum `617a6e7f`, quantum-wiki `c3f4e29c`
+> (wiki sync of Status/Roadmap, geomean 3.5040x). Owner merges this follow-up.
 >
 > The 2026-08-29 handoff at
 > [`docs/handoff/HANDOFF-2026-08-29.md`](../docs/handoff/HANDOFF-2026-08-29.md)
@@ -190,12 +188,13 @@ Only **one** umbrella remains open:
   Python) is the NoETL entry in the Kaggle competition
   [Google Quantum AI — Verifiable Quantum Circuit Compilation](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation).
   Registered as submodule 37 on 2026-12-02 ([ai-meta#602](https://github.com/noetl/ai-meta/pull/602)).
-  Current pin is `main` `02a8dade` (2026-12-04 8:50 AM PT,
-  [quantum#42](https://github.com/noetl/quantum/pull/42)). That tip includes
-  the portfolio pipeline (#34), docs/CI merges #35, #33 and #36, #37
+  Current pin is `main` `617a6e7f` (2026-12-04 10:34 AM PT,
+  [quantum#43](https://github.com/noetl/quantum/pull/43) squash-merge). That tip
+  includes the portfolio pipeline (#34), docs/CI merges #35, #33 and #36, #37
   (FR-006/007/008), original generators #38–#40, #41 (`9b4142fd`, dqi Omega
-  in-place), and #42 (invsqrt local 11.075x). The owner accepted that the
-  combined score stays labeled unconfirmed (t37s1).
+  in-place), #42 (invsqrt local 11.075x), and #43 (dfthcsos 1.2932x; projected
+  geomean 3.5040x). The owner accepted that the combined score stays labeled
+  unconfirmed (t37s1).
 - Three tasks: `invsqrt`, `dqi`, and `dfthcsos`. Playbooks on this repo
   have not submitted. The only original-work Kaggle-measured gain on
   the official reference is invsqrt (notebook v9, about 0.385% below
@@ -209,8 +208,8 @@ Only **one** umbrella remains open:
   prize cutoff has passed; entry deadline 2027-01-13, final submission
   2027-01-20.
 - Wiki: <https://github.com/noetl/quantum/wiki> (`repos/quantum-wiki`,
-  `master` at `022120f`, synced through #41 / `9b4142f`; #42 on `main` is
-  newer than that wiki sync).
+  `master` at `c3f4e29c`, synced from docs/wiki @ `617a6e7` / #43; Status and
+  Roadmap, geomean 3.5040x).
 - Do not submit or deploy without the owner.
 
 ### EHDB platform storage track
