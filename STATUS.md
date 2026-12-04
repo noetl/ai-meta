@@ -5,7 +5,16 @@ History lives in the [ai-meta wiki's Sessions Log](https://github.com/noetl/ai-m
 open work lives in the [`ai-task` issue queue](https://github.com/noetl/ai-meta/issues?q=is%3Aopen+label%3Aai-task).
 This file is the short answer to *"what is in flight right now."*
 
-**Last updated:** 2026-12-04 — pointer follow-up after merging `main` (#602) into [#600](https://github.com/noetl/ai-meta/pull/600). Last pod-verified prod versions are still the 2026-11-22 wiki Home read (server **v3.165.2**). The ops prod-release ledger records later rolls of server **v3.165.5** and worker **v6.19.2** (ops `7695b1b`, 2026-11-30); those were not re-checked against serving pods here. Latest GitHub releases also include cli **v6.4.5** (+ #121 on main), tools **v4.7.3**, gateway **v3.22.2**.
+**Last updated:** 2026-12-04 — after owner merges of [quantum#43](https://github.com/noetl/quantum/pull/43), [ai-meta#600](https://github.com/noetl/ai-meta/pull/600) and [ai-meta#601](https://github.com/noetl/ai-meta/pull/601). Pins `repos/quantum` to `617a6e7f` and `repos/quantum-wiki` to `c3f4e29c`. Last pod-verified prod versions are still the 2026-11-22 wiki Home read (server **v3.165.2**). The ops prod-release ledger records later rolls of server **v3.165.5** and worker **v6.19.2** (ops `7695b1b`, 2026-11-30); those were not re-checked against serving pods here. Latest GitHub releases also include cli **v6.4.5** (+ #121 on main), tools **v4.7.3**, gateway **v3.22.2**.
+
+## 2026-12-04 — quantum pin after #43
+
+[#600](https://github.com/noetl/ai-meta/pull/600) and [#601](https://github.com/noetl/ai-meta/pull/601) are on `main` (`6228230b`). [quantum#43](https://github.com/noetl/quantum/pull/43) squash-merged at `617a6e7f` (10:34:09 AM PT). This change fast-forwards only:
+
+- `repos/quantum` `02a8dade` → `617a6e7f` (current `main`, the #43 merge).
+- `repos/quantum-wiki` `022120f` → `c3f4e29c` (current `master`; "Sync wiki from docs/wiki @ 617a6e7 (PR #43)", 10:37:00 AM PT; Status and Roadmap, geomean 3.5040x).
+
+No other submodule pins are changed. Other pins were in sync at open time; `repos/noetl.ai` stays at `e5ce32ce` (in sync with main). `noetl.io` is not an ai-meta submodule. Owner merges. AGENTS.md is not changed.
 
 ## 2026-12-04 — pointer bumps after #602
 
