@@ -5,7 +5,7 @@ History lives in the [ai-meta wiki's Sessions Log](https://github.com/noetl/ai-m
 open work lives in the [`ai-task` issue queue](https://github.com/noetl/ai-meta/issues?q=is%3Aopen+label%3Aai-task).
 This file is the short answer to *"what is in flight right now."*
 
-**Last updated:** 2026-12-04 late — after [ai-meta#605](https://github.com/noetl/ai-meta/pull/605) landed on `main` (`90633cb0`, 8:02:59 PM PT). Pins include quantum `6710670d`, quantum-wiki `613ec144`, server `5d1cd6fd` (GitHub **v4.1.3**), cli `bedcbb13` (**v8.0.1**), worker `00f4ed47` (**v7.0.0**), tools `c4c20676` (**v6.0.2**), gui `92542560` (**v1.12.4**), ops `af6546a5`, e2e `9cc5dda7`, apt `88d05a48` and homebrew-tap `32610b48` (both noetl **8.0.1**), signal-mesh `82ba1aad` and signal-mesh-wiki `4f086ee7`, catalog `957d4f8a`. Last pod-verified prod versions are still the 2026-11-22 wiki Home read (server **v3.165.2**). Newer GitHub tags and the ops ledger are not a pod-verified prod deploy. The book bot's claim that prod `GATEWAY_AUTH_BYPASS` was unset, with no GKE deploys, was not independently re-checked here.
+**Last updated:** 2026-12-04 late — after [ai-meta#605](https://github.com/noetl/ai-meta/pull/605) landed on `main` (`90633cb0`, 8:02:59 PM PT). Pins include quantum `f0f8fb51`, quantum-wiki `c69ed019`, server `5d1cd6fd` (GitHub **v4.1.3**), cli `bedcbb13` (**v8.0.1**), worker `00f4ed47` (**v7.0.0**), tools `c4c20676` (**v6.0.2**), gui `92542560` (**v1.12.4**), ops `af6546a5`, e2e `9cc5dda7`, apt `88d05a48` and homebrew-tap `32610b48` (both noetl **8.0.1**), signal-mesh `82ba1aad` and signal-mesh-wiki `4f086ee7`, catalog `957d4f8a`. Last pod-verified prod versions are still the 2026-11-22 wiki Home read (server **v3.165.2**). Newer GitHub tags and the ops ledger are not a pod-verified prod deploy. The book bot's claim that prod `GATEWAY_AUTH_BYPASS` was unset, with no GKE deploys, was not independently re-checked here.
 
 ## 2026-12-04 late — pin bumps after #605
 
@@ -26,6 +26,9 @@ This file is the short answer to *"what is in flight right now."*
 `noetl.io` is not an ai-meta submodule; git `main` is still `a078cdcb` (#10). The book bot's Cloudflare Pages deploy `2b30ab4b` (rollback `90543ac4`) is not a git commit on that repo. Owner merges. AGENTS.md is not changed.
 
 After this PR was opened, [catalog#29](https://github.com/noetl/catalog/pull/29), [#30](https://github.com/noetl/catalog/pull/30) and [#31](https://github.com/noetl/catalog/pull/31) landed on catalog `main`. A follow-up commit fast-forwards `repos/catalog` `473b2d55` → `957d4f8a` (current `main`, the #31 merge, 12:02:24 AM PT Dec 5). There is no catalog wiki submodule. [catalog#28](https://github.com/noetl/catalog/pull/28) is still open; rust and image checks are green on `957d4f8a`, but semantic-release failed again (run [47497040491](https://github.com/noetl/catalog/actions/runs/47497040491), GH006: protected `main` requires the `rust` check — the same class of failure #28 is meant to fix).
+
+A later follow-up fast-forwards `repos/quantum` `6710670d` → `f0f8fb51` (current `main`; squash-merge of [quantum#51](https://github.com/noetl/quantum/pull/51), 1:14:15 AM PT Dec 5, docs wording plus Kaggle submission 3) and `repos/quantum-wiki` `613ec144` → `c69ed019` ("Sync wiki from docs/wiki @ f0f8fb5 (PR #51)", 1:14:29 AM PT). Both are ancestry-checked fast-forwards.
+
 
 
 
