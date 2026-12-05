@@ -5,7 +5,7 @@ History lives in the [ai-meta wiki's Sessions Log](https://github.com/noetl/ai-m
 open work lives in the [`ai-task` issue queue](https://github.com/noetl/ai-meta/issues?q=is%3Aopen+label%3Aai-task).
 This file is the short answer to *"what is in flight right now."*
 
-**Last updated:** 2026-12-04 late — after [ai-meta#605](https://github.com/noetl/ai-meta/pull/605) landed on `main` (`90633cb0`, 8:02:59 PM PT). Pins include quantum `c0276695`, quantum-wiki `9b3bd3c3`, server `5d1cd6fd` (GitHub **v4.1.3**), cli `bedcbb13` (**v8.0.1**), worker `00f4ed47` (**v7.0.0**), tools `c4c20676` (**v6.0.2**), gui `92542560` (**v1.12.4**), ops `af6546a5`, e2e `9cc5dda7`, apt `88d05a48` and homebrew-tap `32610b48` (both noetl **8.0.1**), signal-mesh `82ba1aad` and signal-mesh-wiki `4f086ee7`, catalog `957d4f8a`. Last pod-verified prod versions are still the 2026-11-22 wiki Home read (server **v3.165.2**). Newer GitHub tags and the ops ledger are not a pod-verified prod deploy. The book bot's claim that prod `GATEWAY_AUTH_BYPASS` was unset, with no GKE deploys, was not independently re-checked here.
+**Last updated:** 2026-12-05 morning — after [ai-meta#606](https://github.com/noetl/ai-meta/pull/606) landed on `main` (`75def98a`, 8:51:39 AM PT). Pins include quantum `cc8df6b0`, quantum-wiki `faa5c7ed`, server `5d1cd6fd` (GitHub **v4.1.3**), cli `571b264b` (GitHub **v9.0.0**), worker `00f4ed47` (**v7.0.0**), tools `c4c20676` (**v6.0.2**), gui `92542560` (**v1.12.4**), ops `af6546a5`, e2e `9cc5dda7`, apt `a7116c84` and homebrew-tap `8f23419b` (both noetl **9.0.0**), signal-mesh `82ba1aad` and signal-mesh-wiki `4f086ee7`, catalog `e0702575` (GitHub **v1.0.0**), ehgraph `e7098361`. Last pod-verified prod versions are still the 2026-11-22 wiki Home read (server **v3.165.2**). Newer GitHub tags and the ops ledger are not a pod-verified prod deploy. The book bot's claim that prod `GATEWAY_AUTH_BYPASS` was unset, with no GKE deploys, was not independently re-checked here.
 
 ## 2026-12-04 late — pin bumps after #605
 
@@ -41,6 +41,20 @@ A further follow-up fast-forwards `repos/quantum` `fa23328a` → `c0276695` (cur
 
 
 
+
+## 2026-12-05 morning — pin bumps after #606
+
+[#606](https://github.com/noetl/ai-meta/pull/606) is on `main` (`75def98a`, owner-merged 8:51:39 AM PT Dec 5). This change fast-forwards every submodule or wiki whose tracked branch moved (all ancestry-checked):
+
+- `repos/quantum` `c0276695` → `cc8df6b0` (current `main`; squash-merge of [quantum#59](https://github.com/noetl/quantum/pull/59), 9:15:39 AM PT, submission-6 docs).
+- `repos/quantum-wiki` `9b3bd3c3` → `faa5c7ed` (current `master`; "Sync wiki from docs/wiki @ main (PR #59)", 9:15:47 AM PT).
+- `repos/catalog` `957d4f8a` → `e0702575` (current `main`; merge of [catalog#28](https://github.com/noetl/catalog/pull/28), 9:00:13 AM PT). GitHub Release **v1.0.0** and tag `v1.0.0` point at this same commit; there is no later release commit on `main`.
+- `repos/ehgraph` `c3fa62f4` → `e7098361` (current `main`; merge of [ehgraph#25](https://github.com/noetl/ehgraph/pull/25) as `8fc66260` at 8:59:51 AM PT, then [ehgraph#26](https://github.com/noetl/ehgraph/pull/26) as `e7098361` at 9:01:48 AM PT). `repos/ehgraph-wiki` is unchanged.
+- `repos/cli` `bedcbb13` → `571b264b` (current `main`; squash-merge of [cli#127](https://github.com/noetl/cli/pull/127) `82158389` at 8:52:56 AM PT, then `chore(release)` **v9.0.0**).
+- `repos/apt` `88d05a48` → `a7116c84` (current `main`; "noetl 9.0.0", 9:14:46 AM PT).
+- `repos/homebrew-tap` `32610b48` → `8f23419b` (current `main`; "noetl 9.0.0", 9:11:19 AM PT).
+
+Server, worker, tools, gui, ops, e2e, docs, book, gateway, and the other wikis did not move.
 
 ## 2026-12-04 evening — pin bumps after #604
 
