@@ -19,9 +19,9 @@
 > for lightweight checks only.
 >
 > **[ai-meta#605](https://github.com/noetl/ai-meta/pull/605)** is on `main`
-> (`90633cb0`, 2026-12-04 8:02 PM PT). Current pins: quantum `0f98616e`
-> ([#52](https://github.com/noetl/quantum/pull/52), after #51),
-> quantum-wiki `c69ed019` (wiki sync @ `f0f8fb5` / #51, unchanged), server `5d1cd6fd`
+> (`90633cb0`, 2026-12-04 8:02 PM PT). Current pins: quantum `4eb05c69`
+> ([#53](https://github.com/noetl/quantum/pull/53), after #52),
+> quantum-wiki `098b3fa6` (wiki sync @ `4eb05c6` / #53), server `5d1cd6fd`
 > ([#614](https://github.com/noetl/server/pull/614), GitHub **v4.1.3**),
 > cli `bedcbb13` ([#126](https://github.com/noetl/cli/pull/126), **v8.0.1**;
 > the then-list fix is now on `main`), worker `00f4ed47` (**v7.0.0**),
@@ -195,13 +195,12 @@ Only **one** umbrella remains open:
   Python) is the NoETL entry in the Kaggle competition
   [Google Quantum AI — Verifiable Quantum Circuit Compilation](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation).
   Registered as submodule 37 on 2026-12-02 ([ai-meta#602](https://github.com/noetl/ai-meta/pull/602)).
-  Current pin is `main` `0f98616e` (2026-12-05 1:19:53 AM PT,
-  [quantum#52](https://github.com/noetl/quantum/pull/52) squash-merge, optional
-  GPU fit engine). That tip includes #51 docs wording and the bot-reported
-  Kaggle submission 3. The quantum bot reports submission 59381997 from
-  `6710670` scored public 5.80839 (local 5.7964); MS-A2 suite 485 OK after
-  #52; no new Kaggle submission for #52. Those were not re-run here. The
-  owner accepted that the combined score stays labeled unconfirmed (t37s1).
+  Current pin is `main` `4eb05c69` (2026-12-05 2:05:21 AM PT,
+  [quantum#53](https://github.com/noetl/quantum/pull/53) squash-merge, dqi
+  round 5, 9.5070x → 10.6517x local). That tip includes #52's optional GPU
+  fit engine. The quantum bot reports Kaggle submission 59386615 pending
+  (local geomean 6.0202); not independently confirmed here. The owner
+  accepted that the combined score stays labeled unconfirmed (t37s1).
 - Three tasks: `invsqrt`, `dqi`, and `dfthcsos`. Playbooks on this repo
   have not submitted. The only original-work Kaggle-measured gain on
   the official reference is invsqrt (notebook v9, about 0.385% below
@@ -215,7 +214,7 @@ Only **one** umbrella remains open:
   prize cutoff has passed; entry deadline 2027-01-13, final submission
   2027-01-20.
 - Wiki: <https://github.com/noetl/quantum/wiki> (`repos/quantum-wiki`,
-  `master` at `c69ed019`, synced from docs/wiki @ `f0f8fb5` / #51).
+  `master` at `098b3fa6`, synced from docs/wiki @ `4eb05c6` / #53).
 - Do not submit or deploy without the owner.
 
 ### EHDB platform storage track
