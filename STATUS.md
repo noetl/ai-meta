@@ -5,7 +5,7 @@ History lives in the [ai-meta wiki's Sessions Log](https://github.com/noetl/ai-m
 open work lives in the [`ai-task` issue queue](https://github.com/noetl/ai-meta/issues?q=is%3Aopen+label%3Aai-task).
 This file is the short answer to *"what is in flight right now."*
 
-**Last updated:** 2026-12-04 late — after [ai-meta#605](https://github.com/noetl/ai-meta/pull/605) landed on `main` (`90633cb0`, 8:02:59 PM PT). Pins include quantum `fa23328a`, quantum-wiki `0ea6aaa0`, server `5d1cd6fd` (GitHub **v4.1.3**), cli `bedcbb13` (**v8.0.1**), worker `00f4ed47` (**v7.0.0**), tools `c4c20676` (**v6.0.2**), gui `92542560` (**v1.12.4**), ops `af6546a5`, e2e `9cc5dda7`, apt `88d05a48` and homebrew-tap `32610b48` (both noetl **8.0.1**), signal-mesh `82ba1aad` and signal-mesh-wiki `4f086ee7`, catalog `957d4f8a`. Last pod-verified prod versions are still the 2026-11-22 wiki Home read (server **v3.165.2**). Newer GitHub tags and the ops ledger are not a pod-verified prod deploy. The book bot's claim that prod `GATEWAY_AUTH_BYPASS` was unset, with no GKE deploys, was not independently re-checked here.
+**Last updated:** 2026-12-04 late — after [ai-meta#605](https://github.com/noetl/ai-meta/pull/605) landed on `main` (`90633cb0`, 8:02:59 PM PT). Pins include quantum `c0276695`, quantum-wiki `9b3bd3c3`, server `5d1cd6fd` (GitHub **v4.1.3**), cli `bedcbb13` (**v8.0.1**), worker `00f4ed47` (**v7.0.0**), tools `c4c20676` (**v6.0.2**), gui `92542560` (**v1.12.4**), ops `af6546a5`, e2e `9cc5dda7`, apt `88d05a48` and homebrew-tap `32610b48` (both noetl **8.0.1**), signal-mesh `82ba1aad` and signal-mesh-wiki `4f086ee7`, catalog `957d4f8a`. Last pod-verified prod versions are still the 2026-11-22 wiki Home read (server **v3.165.2**). Newer GitHub tags and the ops ledger are not a pod-verified prod deploy. The book bot's claim that prod `GATEWAY_AUTH_BYPASS` was unset, with no GKE deploys, was not independently re-checked here.
 
 ## 2026-12-04 late — pin bumps after #605
 
@@ -36,6 +36,8 @@ A further follow-up fast-forwards `repos/quantum` `0f98616e` → `4eb05c69` (cur
 A further follow-up fast-forwards `repos/quantum` `4eb05c69` → `fca75aa8` (current `main`; squash-merge of [quantum#54](https://github.com/noetl/quantum/pull/54), 3:24:39 AM PT Dec 5, docs recording Kaggle submission 4) and `repos/quantum-wiki` `098b3fa6` → `7c717bf2` ("Sync wiki from docs/wiki @ fca75aa (PR #54)", 3:24:54 AM PT). Both are ancestry-checked fast-forwards.
 
 A further follow-up fast-forwards `repos/quantum` `fca75aa8` → `fa23328a` (current `main`; squash-merges of [quantum#56](https://github.com/noetl/quantum/pull/56) at 6:18:09 AM PT then [quantum#55](https://github.com/noetl/quantum/pull/55) at 6:38:02 AM PT Dec 5) and `repos/quantum-wiki` `7c717bf2` → `0ea6aaa0` ("Sync wiki from docs/wiki @ fa23328 (PRs #56, #55)", 6:38:20 AM PT). Both are ancestry-checked fast-forwards.
+
+A further follow-up fast-forwards `repos/quantum` `fa23328a` → `c0276695` (current `main`; squash-merges of [quantum#57](https://github.com/noetl/quantum/pull/57) at 7:46:37 AM PT then [quantum#58](https://github.com/noetl/quantum/pull/58) at 8:07:54 AM PT Dec 5) and `repos/quantum-wiki` `0ea6aaa0` → `9b3bd3c3` (wiki syncs @ `457a753` / #57, 7:47:16 AM PT, then @ main / #58, 8:08:02 AM PT). Both are ancestry-checked fast-forwards.
 
 
 
