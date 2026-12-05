@@ -5,7 +5,7 @@ History lives in the [ai-meta wiki's Sessions Log](https://github.com/noetl/ai-m
 open work lives in the [`ai-task` issue queue](https://github.com/noetl/ai-meta/issues?q=is%3Aopen+label%3Aai-task).
 This file is the short answer to *"what is in flight right now."*
 
-**Last updated:** 2026-12-05 afternoon — after [ai-meta#608](https://github.com/noetl/ai-meta/pull/608) landed on `main` (`931ee25b`, 11:37:18 AM PT). Pins include quantum `06b0f905`, quantum-wiki `cbc716a4`, server `5d1cd6fd` (GitHub **v4.1.3**), cli `571b264b` (GitHub **v9.0.0**), worker `00f4ed47` (**v7.0.0**), tools `c4c20676` (**v6.0.2**), gui `92542560` (**v1.12.4**), ops `79811ad1`, e2e `9cc5dda7`, apt `a7116c84` and homebrew-tap `8f23419b` (both noetl **9.0.0**), signal-mesh `82ba1aad` and signal-mesh-wiki `4f086ee7`, catalog `e0702575` (GitHub **v1.0.0**), ehgraph `45663cd5`. Last pod-verified prod versions are still the 2026-11-22 wiki Home read (server **v3.165.2**). Newer GitHub tags and the ops ledger are not a pod-verified prod deploy. The book bot's claim that prod `GATEWAY_AUTH_BYPASS` was unset, with no GKE deploys, was not independently re-checked here.
+**Last updated:** 2026-12-05 afternoon — after [ai-meta#609](https://github.com/noetl/ai-meta/pull/609) landed on `main` (`49d5269a`, 11:45:48 AM PT) and the t75u merge-all plus follow-up releases. Pins include quantum `06b0f905`, quantum-wiki `cbc716a4`, server `34cd5b02` (GitHub **v4.2.0**), cli `582b329c` (GitHub **v9.1.1**, after [#139](https://github.com/noetl/cli/pull/139) and [#138](https://github.com/noetl/cli/pull/138)), worker `6413662a` (**v7.0.1**), tools `6c68a10e` (**v6.1.0**), gui `92542560` (**v1.12.4**), ops `eb4cb0c6`, e2e `9cc5dda7`, apt `31d701bb` and homebrew-tap `e63d2572` (both noetl **9.1.0**; cli is already **v9.1.1**), signal-mesh `82ba1aad` and signal-mesh-wiki `4f086ee7`, catalog `756f3c6b` (GitHub **v1.0.1**), ehgraph `a1f97f1c`, ehdb `14cc7b85` (GitHub **v0.16.0**), gateway `88e3540c` (GitHub **v3.23.0**), docs `0477d792`. Last pod-verified prod versions are still the 2026-11-22 wiki Home read (server **v3.165.2**). Newer GitHub tags and the ops ledger are not a pod-verified prod deploy. The book bot's claim that prod `GATEWAY_AUTH_BYPASS` was unset, with no GKE deploys, was not independently re-checked here.
 
 ## 2026-12-04 late — pin bumps after #605
 
@@ -73,6 +73,26 @@ Server, cli, worker, tools, gui, e2e, apt, homebrew-tap, catalog, ehgraph, docs,
 - `repos/ehgraph` `e7098361` → `45663cd5` (current `main`; merge of [ehgraph#27](https://github.com/noetl/ehgraph/pull/27) at 11:29:22 AM PT, digest pin of the ehgraph image). `repos/ehgraph-wiki` is unchanged.
 
 No other submodule or wiki tip had moved.
+
+## 2026-12-05 afternoon — pin bumps after #609 / merge-all
+
+[#609](https://github.com/noetl/ai-meta/pull/609) is on `main` (`49d5269a`, owner-merged 11:45:48 AM PT Dec 5). After the owner's "Merge all PRs" (t75u) and the follow-up release commits, this change fast-forwards every submodule or wiki whose tracked branch moved (all ancestry-checked):
+
+- `repos/server` `5d1cd6fd` → `34cd5b02` (current `main` and GitHub **v4.2.0**; merges of [server#624](https://github.com/noetl/server/pull/624)–[#627](https://github.com/noetl/server/pull/627)). release-server run [47563035338](https://github.com/noetl/server/actions/runs/47563035338) succeeded.
+- `repos/cli` `571b264b` → `582b329c` (current `main` and GitHub **v9.1.1**; [cli#106](https://github.com/noetl/cli/pull/106), [#135](https://github.com/noetl/cli/pull/135)–[#137](https://github.com/noetl/cli/pull/137), `chore(release)` **v9.1.0** at `0815f1f4`, [cli#139](https://github.com/noetl/cli/pull/139), [cli#138](https://github.com/noetl/cli/pull/138) at 12:22:07 PM PT, then `chore(release)` **v9.1.1**). Semantic Release run [47563007048](https://github.com/noetl/cli/actions/runs/47563007048) succeeded for 9.1.0.
+- `repos/ehdb` `d9a22561` → `14cc7b85` (current `main` and GitHub **v0.16.0**; merges of [ehdb#445](https://github.com/noetl/ehdb/pull/445)–[#455](https://github.com/noetl/ehdb/pull/455)). Semantic Release runs [47563018825](https://github.com/noetl/ehdb/actions/runs/47563018825) and [47563031507](https://github.com/noetl/ehdb/actions/runs/47563031507) succeeded.
+- `repos/catalog` `e0702575` → `756f3c6b` (current `main` and GitHub **v1.0.1**; merge of [catalog#32](https://github.com/noetl/catalog/pull/32)). CI run [47562962309](https://github.com/noetl/catalog/actions/runs/47562962309) succeeded.
+- `repos/gateway` `574f30ae` → `88e3540c` (current `main` and GitHub **v3.23.0**; merge of [gateway#69](https://github.com/noetl/gateway/pull/69) then `chore(release)`). test run [47562873895](https://github.com/noetl/gateway/actions/runs/47562873895) succeeded.
+- `repos/ehgraph` `45663cd5` → `a1f97f1c` (current `main`; merge of [ehgraph#28](https://github.com/noetl/ehgraph/pull/28)). CI run [47562978224](https://github.com/noetl/ehgraph/actions/runs/47562978224) succeeded.
+- `repos/ops` `79811ad1` → `eb4cb0c6` (current `main`; merge of [ops#395](https://github.com/noetl/ops/pull/395)).
+- `repos/docs` `452dff62` → `0477d792` (current `main`; merge of [docs#223](https://github.com/noetl/docs/pull/223) then [docs#236](https://github.com/noetl/docs/pull/236) at 12:21:18 PM PT).
+- `repos/tools` `c4c20676` → `6c68a10e` (current `main` and GitHub **v6.1.0**; merge of [tools#124](https://github.com/noetl/tools/pull/124) at 12:17:23 PM PT).
+- `repos/worker` `00f4ed47` → `6413662a` (current `main` and GitHub **v7.0.1**; merge of [worker#412](https://github.com/noetl/worker/pull/412) at 12:10:07 PM PT).
+- `repos/homebrew-tap` `8f23419b` → `e63d2572` (current `main`; "noetl 9.1.0", 12:17:18 PM PT).
+- `repos/apt` `a7116c84` → `31d701bb` (current `main`; "noetl 9.1.0", 12:21:08 PM PT). Neither packaging repo has a 9.1.1 commit yet.
+- `repos/noetl.ai` `e5ce32ce` → `8cacdfe6` (current `main`; merges of [noetl.ai#11](https://github.com/noetl/noetl.ai/pull/11) and [#12](https://github.com/noetl/noetl.ai/pull/12)).
+
+Quantum, book, e2e, gui, signal-mesh, travel, and the other wikis did not move.
 
 ## 2026-12-04 evening — pin bumps after #604
 
