@@ -19,8 +19,8 @@
 > amd64 compile and test on the AMD box MS-A2; arm64 on the Mac; GitHub Actions
 > for lightweight checks only.
 >
-> **[ai-meta#607](https://github.com/noetl/ai-meta/pull/607)** is on `main`
-> (`91cd38e4`, 2026-12-05 10:09:09 AM PT). Current pins: quantum `06b0f905`
+> **[ai-meta#608](https://github.com/noetl/ai-meta/pull/608)** is on `main`
+> (`931ee25b`, 2026-12-05 11:37:18 AM PT). Current pins: quantum `06b0f905`
 > ([#61](https://github.com/noetl/quantum/pull/61), after #60),
 > quantum-wiki `cbc716a4` (wiki sync @ `06b0f90` / #60+#61), server `5d1cd6fd`
 > ([#614](https://github.com/noetl/server/pull/614), GitHub **v4.1.3**),
@@ -28,7 +28,7 @@
 > worker `00f4ed47` (**v7.0.0**),
 > tools `c4c20676` (**v6.0.2**), gui `92542560` (**v1.12.4**), ops `79811ad1`
 > ([#415](https://github.com/noetl/ops/pull/415)), e2e `9cc5dda7`, apt/homebrew-tap
-> noetl **9.0.0**, signal-mesh `82ba1aad`, catalog `e0702575` ([#28](https://github.com/noetl/catalog/pull/28), GitHub **v1.0.0**), ehgraph `e7098361` ([#25](https://github.com/noetl/ehgraph/pull/25)–[#26](https://github.com/noetl/ehgraph/pull/26)). Owner merges this follow-up.
+> noetl **9.0.0**, signal-mesh `82ba1aad`, catalog `e0702575` ([#28](https://github.com/noetl/catalog/pull/28), GitHub **v1.0.0**), ehgraph `45663cd5` ([#27](https://github.com/noetl/ehgraph/pull/27) digest pin, after #25–#26). Owner merges this follow-up.
 >
 > The 2026-08-29 handoff at
 > [`docs/handoff/HANDOFF-2026-08-29.md`](../docs/handoff/HANDOFF-2026-08-29.md)

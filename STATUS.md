@@ -5,7 +5,7 @@ History lives in the [ai-meta wiki's Sessions Log](https://github.com/noetl/ai-m
 open work lives in the [`ai-task` issue queue](https://github.com/noetl/ai-meta/issues?q=is%3Aopen+label%3Aai-task).
 This file is the short answer to *"what is in flight right now."*
 
-**Last updated:** 2026-12-05 midday — after [ai-meta#607](https://github.com/noetl/ai-meta/pull/607) landed on `main` (`91cd38e4`, 10:09:09 AM PT). Pins include quantum `06b0f905`, quantum-wiki `cbc716a4`, server `5d1cd6fd` (GitHub **v4.1.3**), cli `571b264b` (GitHub **v9.0.0**), worker `00f4ed47` (**v7.0.0**), tools `c4c20676` (**v6.0.2**), gui `92542560` (**v1.12.4**), ops `79811ad1`, e2e `9cc5dda7`, apt `a7116c84` and homebrew-tap `8f23419b` (both noetl **9.0.0**), signal-mesh `82ba1aad` and signal-mesh-wiki `4f086ee7`, catalog `e0702575` (GitHub **v1.0.0**), ehgraph `e7098361`. Last pod-verified prod versions are still the 2026-11-22 wiki Home read (server **v3.165.2**). Newer GitHub tags and the ops ledger are not a pod-verified prod deploy. The book bot's claim that prod `GATEWAY_AUTH_BYPASS` was unset, with no GKE deploys, was not independently re-checked here.
+**Last updated:** 2026-12-05 afternoon — after [ai-meta#608](https://github.com/noetl/ai-meta/pull/608) landed on `main` (`931ee25b`, 11:37:18 AM PT). Pins include quantum `06b0f905`, quantum-wiki `cbc716a4`, server `5d1cd6fd` (GitHub **v4.1.3**), cli `571b264b` (GitHub **v9.0.0**), worker `00f4ed47` (**v7.0.0**), tools `c4c20676` (**v6.0.2**), gui `92542560` (**v1.12.4**), ops `79811ad1`, e2e `9cc5dda7`, apt `a7116c84` and homebrew-tap `8f23419b` (both noetl **9.0.0**), signal-mesh `82ba1aad` and signal-mesh-wiki `4f086ee7`, catalog `e0702575` (GitHub **v1.0.0**), ehgraph `45663cd5`. Last pod-verified prod versions are still the 2026-11-22 wiki Home read (server **v3.165.2**). Newer GitHub tags and the ops ledger are not a pod-verified prod deploy. The book bot's claim that prod `GATEWAY_AUTH_BYPASS` was unset, with no GKE deploys, was not independently re-checked here.
 
 ## 2026-12-04 late — pin bumps after #605
 
@@ -65,6 +65,14 @@ Server, worker, tools, gui, ops, e2e, docs, book, gateway, and the other wikis d
 - `repos/ops` `af6546a5` → `79811ad1` (current `main`; merge of [ops#415](https://github.com/noetl/ops/pull/415) at 10:09:15 AM PT).
 
 Server, cli, worker, tools, gui, e2e, apt, homebrew-tap, catalog, ehgraph, docs, book, gateway, and the other wikis did not move.
+
+## 2026-12-05 afternoon — pin bumps after #608
+
+[#608](https://github.com/noetl/ai-meta/pull/608) is on `main` (`931ee25b`, owner-merged 11:37:18 AM PT Dec 5, t66u). This change fast-forwards every submodule or wiki whose tracked branch moved (all ancestry-checked):
+
+- `repos/ehgraph` `e7098361` → `45663cd5` (current `main`; merge of [ehgraph#27](https://github.com/noetl/ehgraph/pull/27) at 11:29:22 AM PT, digest pin of the ehgraph image). `repos/ehgraph-wiki` is unchanged.
+
+No other submodule or wiki tip had moved.
 
 ## 2026-12-04 evening — pin bumps after #604
 
