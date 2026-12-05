@@ -27,7 +27,7 @@
 > the then-list fix is now on `main`), worker `00f4ed47` (**v7.0.0**),
 > tools `c4c20676` (**v6.0.2**), gui `92542560` (**v1.12.4**), ops `af6546a5`
 > ([#411](https://github.com/noetl/ops/pull/411)), e2e `9cc5dda7`, apt/homebrew-tap
-> noetl **8.0.1**, signal-mesh `82ba1aad`. Owner merges this follow-up.
+> noetl **8.0.1**, signal-mesh `82ba1aad`, catalog `957d4f8a` ([#29](https://github.com/noetl/catalog/pull/29)–[#31](https://github.com/noetl/catalog/pull/31); [#28](https://github.com/noetl/catalog/pull/28) still open). Owner merges this follow-up.
 >
 > The 2026-08-29 handoff at
 > [`docs/handoff/HANDOFF-2026-08-29.md`](../docs/handoff/HANDOFF-2026-08-29.md)
