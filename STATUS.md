@@ -5,7 +5,42 @@ History lives in the [ai-meta wiki's Sessions Log](https://github.com/noetl/ai-m
 open work lives in the [`ai-task` issue queue](https://github.com/noetl/ai-meta/issues?q=is%3Aopen+label%3Aai-task).
 This file is the short answer to *"what is in flight right now."*
 
-**Last updated:** 2026-12-04 evening — after [ai-meta#604](https://github.com/noetl/ai-meta/pull/604) landed on `main` (`bdcae1e2`, 6:59:42 PM PT). Pins `repos/quantum` to `0fa6ec3b`, `repos/quantum-wiki` to `b46daae1`, `repos/server` to `1c916f03`, `repos/cli` to `120a1b89`, and `repos/ehgraph` to `c3fa62f4`. Last pod-verified prod versions are still the 2026-11-22 wiki Home read (server **v3.165.2**). The ops prod-release ledger records later rolls of server **v3.165.5** and worker **v6.19.2**; those were not re-checked against serving pods here. Latest GitHub releases also include server **v3.166.0** (tag on `1c916f03`, [server#612](https://github.com/noetl/server/pull/612)), cli **v6.4.6** (tag on `120a1b89`, [cli#124](https://github.com/noetl/cli/pull/124)), tools **v4.7.3**, gateway **v3.22.2**. apt and homebrew-tap still publish noetl 6.4.5.
+**Last updated:** 2026-12-04 late — after [ai-meta#605](https://github.com/noetl/ai-meta/pull/605) landed on `main` (`90633cb0`, 8:02:59 PM PT). Pins include quantum `c0276695`, quantum-wiki `9b3bd3c3`, server `5d1cd6fd` (GitHub **v4.1.3**), cli `bedcbb13` (**v8.0.1**), worker `00f4ed47` (**v7.0.0**), tools `c4c20676` (**v6.0.2**), gui `92542560` (**v1.12.4**), ops `af6546a5`, e2e `9cc5dda7`, apt `88d05a48` and homebrew-tap `32610b48` (both noetl **8.0.1**), signal-mesh `82ba1aad` and signal-mesh-wiki `4f086ee7`, catalog `957d4f8a`. Last pod-verified prod versions are still the 2026-11-22 wiki Home read (server **v3.165.2**). Newer GitHub tags and the ops ledger are not a pod-verified prod deploy. The book bot's claim that prod `GATEWAY_AUTH_BYPASS` was unset, with no GKE deploys, was not independently re-checked here.
+
+## 2026-12-04 late — pin bumps after #605
+
+[#605](https://github.com/noetl/ai-meta/pull/605) is on `main` (`90633cb0`, owner-merged 8:02:59 PM PT). This change fast-forwards every submodule or wiki whose tracked branch moved (all ancestry-checked):
+
+- `repos/quantum` `0fa6ec3b` → `6710670d` (current `main`; squash-merges [quantum#48](https://github.com/noetl/quantum/pull/48) 11:19:43 PM PT, [#49](https://github.com/noetl/quantum/pull/49) 11:31:07 PM PT, [#50](https://github.com/noetl/quantum/pull/50) 11:46:06 PM PT).
+- `repos/quantum-wiki` `b46daae1` → `613ec144` (current `master`; "Sync wiki from docs/wiki @ 6710670 (PRs #48, #49, #50)", 11:46:38 PM PT).
+- `repos/server` `1c916f03` → `5d1cd6fd` (current `main`; [server#614](https://github.com/noetl/server/pull/614), GitHub tag [v4.1.3](https://github.com/noetl/server/releases/tag/v4.1.3), crate noetl-orchestrate-core **0.2.1**). Also carries #613 (**v4.1.1**, crate 0.2.0) and #616 (**v4.1.2**).
+- `repos/cli` `120a1b89` → `bedcbb13` (current `main`; `chore(release)` **v8.0.1** after [cli#126](https://github.com/noetl/cli/pull/126), which re-lands the then-list fix on `main` and closes the #125-not-on-main gap). Also carries #122, #123, #128 and **v8.0.0**.
+- `repos/worker` `e2d23f5f` → `00f4ed47` ([worker#414](https://github.com/noetl/worker/pull/414), GitHub tag [v7.0.0](https://github.com/noetl/worker/releases/tag/v7.0.0)).
+- `repos/tools` `7dbd2181` → `c4c20676` (current `main`; [tools#128](https://github.com/noetl/tools/pull/128), GitHub tags **v6.0.0**–[v6.0.2](https://github.com/noetl/tools/releases/tag/v6.0.2)).
+- `repos/gui` `36b103fa` → `92542560` (`chore(release)` [v1.12.4](https://github.com/noetl/gui/releases/tag/v1.12.4); also #51/#52 and v1.12.3).
+- `repos/ops` `199fa756` → `af6546a5` (current `main`; [ops#411](https://github.com/noetl/ops/pull/411)). Also carries #406–#410, #412–#414.
+- `repos/e2e` `ad8563c3` → `9cc5dda7` ([e2e#97](https://github.com/noetl/e2e/pull/97); also #96 and #98).
+- `repos/apt` `01e29f28` → `88d05a48` (noetl **8.0.1**) and `repos/homebrew-tap` `4ef7474d` → `32610b48` (noetl **8.0.1**).
+- `repos/signal-mesh` `b41afd63` → `82ba1aad` ([signal-mesh#15](https://github.com/noetl/signal-mesh/pull/15), 7:07:17 PM PT) and `repos/signal-mesh-wiki` `3580935a` → `4f086ee7` (7:06:00 PM PT).
+
+`noetl.io` is not an ai-meta submodule; git `main` is still `a078cdcb` (#10). The book bot's Cloudflare Pages deploy `2b30ab4b` (rollback `90543ac4`) is not a git commit on that repo. Owner merges. AGENTS.md is not changed.
+
+After this PR was opened, [catalog#29](https://github.com/noetl/catalog/pull/29), [#30](https://github.com/noetl/catalog/pull/30) and [#31](https://github.com/noetl/catalog/pull/31) landed on catalog `main`. A follow-up commit fast-forwards `repos/catalog` `473b2d55` → `957d4f8a` (current `main`, the #31 merge, 12:02:24 AM PT Dec 5). There is no catalog wiki submodule. [catalog#28](https://github.com/noetl/catalog/pull/28) is still open; rust and image checks are green on `957d4f8a`, but semantic-release failed again (run [47497040491](https://github.com/noetl/catalog/actions/runs/47497040491), GH006: protected `main` requires the `rust` check — the same class of failure #28 is meant to fix).
+
+A later follow-up fast-forwards `repos/quantum` `6710670d` → `f0f8fb51` (current `main`; squash-merge of [quantum#51](https://github.com/noetl/quantum/pull/51), 1:14:15 AM PT Dec 5, docs wording plus Kaggle submission 3) and `repos/quantum-wiki` `613ec144` → `c69ed019` ("Sync wiki from docs/wiki @ f0f8fb5 (PR #51)", 1:14:29 AM PT). Both are ancestry-checked fast-forwards.
+
+Another follow-up fast-forwards `repos/quantum` `f0f8fb51` → `0f98616e` (current `main`; squash-merge of [quantum#52](https://github.com/noetl/quantum/pull/52), 1:19:53 AM PT Dec 5, optional GPU fit engine). `repos/quantum-wiki` is unchanged at `c69ed019`.
+
+A further follow-up fast-forwards `repos/quantum` `0f98616e` → `4eb05c69` (current `main`; squash-merge of [quantum#53](https://github.com/noetl/quantum/pull/53), 2:05:21 AM PT Dec 5, dqi round 5) and `repos/quantum-wiki` `c69ed019` → `098b3fa6` ("Sync wiki from docs/wiki @ 4eb05c6 (PR #53)", 2:05:55 AM PT). The wiki had already moved, so it is included. Both are ancestry-checked fast-forwards.
+
+A further follow-up fast-forwards `repos/quantum` `4eb05c69` → `fca75aa8` (current `main`; squash-merge of [quantum#54](https://github.com/noetl/quantum/pull/54), 3:24:39 AM PT Dec 5, docs recording Kaggle submission 4) and `repos/quantum-wiki` `098b3fa6` → `7c717bf2` ("Sync wiki from docs/wiki @ fca75aa (PR #54)", 3:24:54 AM PT). Both are ancestry-checked fast-forwards.
+
+A further follow-up fast-forwards `repos/quantum` `fca75aa8` → `fa23328a` (current `main`; squash-merges of [quantum#56](https://github.com/noetl/quantum/pull/56) at 6:18:09 AM PT then [quantum#55](https://github.com/noetl/quantum/pull/55) at 6:38:02 AM PT Dec 5) and `repos/quantum-wiki` `7c717bf2` → `0ea6aaa0` ("Sync wiki from docs/wiki @ fa23328 (PRs #56, #55)", 6:38:20 AM PT). Both are ancestry-checked fast-forwards.
+
+A further follow-up fast-forwards `repos/quantum` `fa23328a` → `c0276695` (current `main`; squash-merges of [quantum#57](https://github.com/noetl/quantum/pull/57) at 7:46:37 AM PT then [quantum#58](https://github.com/noetl/quantum/pull/58) at 8:07:54 AM PT Dec 5) and `repos/quantum-wiki` `0ea6aaa0` → `9b3bd3c3` (wiki syncs @ `457a753` / #57, 7:47:16 AM PT, then @ main / #58, 8:08:02 AM PT). Both are ancestry-checked fast-forwards.
+
+
+
 
 ## 2026-12-04 evening — pin bumps after #604
 
