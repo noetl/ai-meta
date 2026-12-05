@@ -5,7 +5,20 @@ History lives in the [ai-meta wiki's Sessions Log](https://github.com/noetl/ai-m
 open work lives in the [`ai-task` issue queue](https://github.com/noetl/ai-meta/issues?q=is%3Aopen+label%3Aai-task).
 This file is the short answer to *"what is in flight right now."*
 
-**Last updated:** 2026-12-04 afternoon — after [ai-meta#603](https://github.com/noetl/ai-meta/pull/603) landed on `main` (`8430d804`). Pins `repos/quantum` to `806d75f0`, `repos/quantum-wiki` to `a07a02f1`, `repos/docs` to `452dff62`, `repos/book` to `c75f595c`, and `repos/ops` to `199fa756`. Last pod-verified prod versions are still the 2026-11-22 wiki Home read (server **v3.165.2**). The ops prod-release ledger records later rolls of server **v3.165.5** and worker **v6.19.2** (ops `7695b1b`, 2026-11-30); [ops#405](https://github.com/noetl/ops/pull/405) (`199fa756`, 5:13:49 PM PT) is a record-only as-built server STS pin of v3.165.5 and was not applied to prod in this change. Those were not re-checked against serving pods here. Latest GitHub releases also include cli **v6.4.5** (+ #121 on main), tools **v4.7.3**, gateway **v3.22.2**.
+**Last updated:** 2026-12-04 evening — after [ai-meta#604](https://github.com/noetl/ai-meta/pull/604) landed on `main` (`bdcae1e2`, 6:59:42 PM PT). Pins `repos/quantum` to `0fa6ec3b`, `repos/quantum-wiki` to `b46daae1`, `repos/server` to `1c916f03`, `repos/cli` to `120a1b89`, and `repos/ehgraph` to `c3fa62f4`. Last pod-verified prod versions are still the 2026-11-22 wiki Home read (server **v3.165.2**). The ops prod-release ledger records later rolls of server **v3.165.5** and worker **v6.19.2**; those were not re-checked against serving pods here. Latest GitHub releases also include server **v3.166.0** (tag on `1c916f03`, [server#612](https://github.com/noetl/server/pull/612)), cli **v6.4.6** (tag on `120a1b89`, [cli#124](https://github.com/noetl/cli/pull/124)), tools **v4.7.3**, gateway **v3.22.2**. apt and homebrew-tap still publish noetl 6.4.5.
+
+## 2026-12-04 evening — pin bumps after #604
+
+[#604](https://github.com/noetl/ai-meta/pull/604) is on `main` (`bdcae1e2`, owner-merged 6:59:42 PM PT). Owner “All merged. Go” at 7:01 PM PT (pt49u) covered [quantum#47](https://github.com/noetl/quantum/pull/47), [server#612](https://github.com/noetl/server/pull/612), [cli#124](https://github.com/noetl/cli/pull/124), [cli#125](https://github.com/noetl/cli/pull/125), and [noetl.io#10](https://github.com/noetl/noetl.io/pull/10). This change fast-forwards only the pins that moved (all ancestry-checked):
+
+- `repos/quantum` `806d75f0` → `0fa6ec3b` (current `main`; [quantum#47](https://github.com/noetl/quantum/pull/47) merge, 7:01:33 PM PT).
+- `repos/quantum-wiki` `a07a02f1` → `b46daae1` (current `master`; "Sync wiki from docs/wiki @ 0fa6ec3 (PR #47)", 7:02:40 PM PT).
+- `repos/server` `748c64d6` → `1c916f03` (current `main`; [server#612](https://github.com/noetl/server/pull/612) merge, 7:01:01 PM PT; GitHub tag [v3.166.0](https://github.com/noetl/server/releases/tag/v3.166.0) is on this SHA, not a pod-verified prod deploy).
+- `repos/cli` `24bdbe33` → `120a1b89` (current `main`; [cli#124](https://github.com/noetl/cli/pull/124) merge `81d70f3a` at 7:01:07 PM PT, then `chore(release)` **v6.4.6** at 7:01:35 PM PT). **[cli#125](https://github.com/noetl/cli/pull/125) is not on `main`:** it was merged at 7:01:15 PM PT (`073c8050`) with base `fix/local-dialect-loud-ignores` (`d9cdf516`, the #124 branch), not `main`. Current `main` does not contain that merge.
+- `repos/ehgraph` `f200516d` → `c3fa62f4` (current `main`; [ehgraph#24](https://github.com/noetl/ehgraph/pull/24) squash/merge, 7:03:06 PM PT). Moved since #604; included because it is a fast-forward.
+
+`noetl.io` is not an ai-meta submodule; [noetl.io#10](https://github.com/noetl/noetl.io/pull/10) merged 7:01:22 PM PT at `a078cdcb` (current noetl.io `main`) and is logged only. apt and homebrew-tap are still in sync at the 6.4.5 tips and are not bumped. Owner merges. AGENTS.md is not changed.
+
 
 ## 2026-12-04 afternoon — pin bumps after #603
 

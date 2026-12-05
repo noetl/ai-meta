@@ -9,22 +9,22 @@
 > **v3.165.5** and worker **v6.19.2** (ops `7695b1b`, 2026-11-30; tip now
 > `199fa756` after record-only [ops#405](https://github.com/noetl/ops/pull/405));
 > those were not re-checked against serving pods here. Latest GitHub releases include
-> server **v3.165.5**, cli **v6.4.5**, tools **v4.7.3**, gateway **v3.22.2**,
-> worker **v6.19.2**.
+> server **v3.166.0**, cli **v6.4.6**, tools **v4.7.3**, gateway **v3.22.2**,
+> worker **v6.19.2**. Those tags are not a pod-verified prod deploy.
 >
 > **Hub:** NOETL AI Meta coordinates the 20 NoETL repo bots (hub-and-spoke) and
 > keeps the task queue. **Routing:** code on the Mac Studio via Codex/Claude;
 > amd64 compile and test on the AMD box MS-A2; arm64 on the Mac; GitHub Actions
 > for lightweight checks only.
 >
-> **[ai-meta#603](https://github.com/noetl/ai-meta/pull/603)** is on `main`
-> (`8430d804`, 2026-12-04 10:43 AM PT). Current pins: quantum `806d75f0`
-> ([#44](https://github.com/noetl/quantum/pull/44)/[#45](https://github.com/noetl/quantum/pull/45)/[#46](https://github.com/noetl/quantum/pull/46)),
-> quantum-wiki `a07a02f1` (wiki sync @ `806d75f`), docs `452dff62`
-> ([docs#224](https://github.com/noetl/docs/pull/224)–[#235](https://github.com/noetl/docs/pull/235)),
-> book `c75f595c` ([book#118](https://github.com/noetl/book/pull/118)/[#120](https://github.com/noetl/book/pull/120)/[#121](https://github.com/noetl/book/pull/121)/[#119](https://github.com/noetl/book/pull/119)),
-> ops `199fa756` ([ops#405](https://github.com/noetl/ops/pull/405), record-only).
-> Owner merges this follow-up.
+> **[ai-meta#604](https://github.com/noetl/ai-meta/pull/604)** is on `main`
+> (`bdcae1e2`, 2026-12-04 6:59 PM PT). Current pins: quantum `0fa6ec3b`
+> ([#47](https://github.com/noetl/quantum/pull/47)), quantum-wiki `b46daae1`
+> (wiki sync @ `0fa6ec3`), server `1c916f03` ([#612](https://github.com/noetl/server/pull/612),
+> GitHub tag **v3.166.0**), cli `120a1b89` ([#124](https://github.com/noetl/cli/pull/124)
+> plus **v6.4.6**; [#125](https://github.com/noetl/cli/pull/125) was merged into the
+> #124 branch and is not on `main`), ehgraph `c3fa62f4`
+> ([#24](https://github.com/noetl/ehgraph/pull/24)). Owner merges this follow-up.
 >
 > The 2026-08-29 handoff at
 > [`docs/handoff/HANDOFF-2026-08-29.md`](../docs/handoff/HANDOFF-2026-08-29.md)
@@ -192,16 +192,17 @@ Only **one** umbrella remains open:
   Python) is the NoETL entry in the Kaggle competition
   [Google Quantum AI — Verifiable Quantum Circuit Compilation](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation).
   Registered as submodule 37 on 2026-12-02 ([ai-meta#602](https://github.com/noetl/ai-meta/pull/602)).
-  Current pin is `main` `806d75f0` (2026-12-04 2:44 PM PT,
-  [quantum#46](https://github.com/noetl/quantum/pull/46) squash-merge). That tip
+  Current pin is `main` `0fa6ec3b` (2026-12-04 7:01:33 PM PT,
+  [quantum#47](https://github.com/noetl/quantum/pull/47) merge). That tip
   includes the portfolio pipeline (#34), docs/CI merges #35, #33 and #36, #37
   (FR-006/007/008), original generators #38–#40, #41 (`9b4142fd`, dqi Omega
   in-place), #42 (invsqrt local 11.075x), #43 (dfthcsos 1.2932x), #44 (docs
-  wording), #45 (dqi round 3, local 4.4959x), and #46 (dfthcsos round 3, local
-  1.4131x). The quantum bot reports local geomean 4.1284x (358 tests) and a
-  Kaggle test submission (ref 59366385, public score 4.12838); those were not
-  re-run here. The owner accepted that the combined score stays labeled
-  unconfirmed (t37s1).
+  wording), #45 (dqi round 3, local 4.4959x), #46 (dfthcsos round 3, local
+  1.4131x), and #47 (dfthcsos round 4). The quantum bot reports #47 at
+  1.4588x and a local geomean of 4.1724x; earlier it reported 358 tests,
+  geomean 4.1284x after #46, and Kaggle test submission ref 59366385
+  (public score 4.12838). Those scores were not re-run here. The owner
+  accepted that the combined score stays labeled unconfirmed (t37s1).
 - Three tasks: `invsqrt`, `dqi`, and `dfthcsos`. Playbooks on this repo
   have not submitted. The only original-work Kaggle-measured gain on
   the official reference is invsqrt (notebook v9, about 0.385% below
@@ -215,7 +216,7 @@ Only **one** umbrella remains open:
   prize cutoff has passed; entry deadline 2027-01-13, final submission
   2027-01-20.
 - Wiki: <https://github.com/noetl/quantum/wiki> (`repos/quantum-wiki`,
-  `master` at `a07a02f1`, synced from docs/wiki @ `806d75f` / #44–#46).
+  `master` at `b46daae1`, synced from docs/wiki @ `0fa6ec3` / #47).
 - Do not submit or deploy without the owner.
 
 ### EHDB platform storage track
