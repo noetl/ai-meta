@@ -5,7 +5,20 @@ History lives in the [ai-meta wiki's Sessions Log](https://github.com/noetl/ai-m
 open work lives in the [`ai-task` issue queue](https://github.com/noetl/ai-meta/issues?q=is%3Aopen+label%3Aai-task).
 This file is the short answer to *"what is in flight right now."*
 
-**Last updated:** 2026-12-04 — after owner merges of [quantum#43](https://github.com/noetl/quantum/pull/43), [ai-meta#600](https://github.com/noetl/ai-meta/pull/600) and [ai-meta#601](https://github.com/noetl/ai-meta/pull/601). Pins `repos/quantum` to `617a6e7f` and `repos/quantum-wiki` to `c3f4e29c`. Last pod-verified prod versions are still the 2026-11-22 wiki Home read (server **v3.165.2**). The ops prod-release ledger records later rolls of server **v3.165.5** and worker **v6.19.2** (ops `7695b1b`, 2026-11-30); those were not re-checked against serving pods here. Latest GitHub releases also include cli **v6.4.5** (+ #121 on main), tools **v4.7.3**, gateway **v3.22.2**.
+**Last updated:** 2026-12-04 afternoon — after [ai-meta#603](https://github.com/noetl/ai-meta/pull/603) landed on `main` (`8430d804`). Pins `repos/quantum` to `806d75f0`, `repos/quantum-wiki` to `a07a02f1`, `repos/docs` to `452dff62`, `repos/book` to `c75f595c`, and `repos/ops` to `199fa756`. Last pod-verified prod versions are still the 2026-11-22 wiki Home read (server **v3.165.2**). The ops prod-release ledger records later rolls of server **v3.165.5** and worker **v6.19.2** (ops `7695b1b`, 2026-11-30); [ops#405](https://github.com/noetl/ops/pull/405) (`199fa756`, 5:13:49 PM PT) is a record-only as-built server STS pin of v3.165.5 and was not applied to prod in this change. Those were not re-checked against serving pods here. Latest GitHub releases also include cli **v6.4.5** (+ #121 on main), tools **v4.7.3**, gateway **v3.22.2**.
+
+## 2026-12-04 afternoon — pin bumps after #603
+
+[#603](https://github.com/noetl/ai-meta/pull/603) is on `main` (`8430d804`, owner-merged 10:43:42 AM PT). This change fast-forwards only the pins that moved since then (all ancestry-checked):
+
+- `repos/quantum` `617a6e7f` → `806d75f0` (current `main`; squash-merges [quantum#44](https://github.com/noetl/quantum/pull/44) 2:32:06 PM PT, [#45](https://github.com/noetl/quantum/pull/45) 2:39:00 PM PT, [#46](https://github.com/noetl/quantum/pull/46) 2:44:53 PM PT).
+- `repos/quantum-wiki` `c3f4e29c` → `a07a02f1` (current `master`; "Sync wiki from docs/wiki @ 806d75f (PRs #44, #45, #46)", 3:14:59 PM PT).
+- `repos/docs` `51c7ca36` → `452dff62` (current `main`; [docs#224](https://github.com/noetl/docs/pull/224)–[#235](https://github.com/noetl/docs/pull/235) merged 2:31–2:37 PM PT; tip is the #235 merge).
+- `repos/book` `2746b3df` → `c75f595c` (current `main`; [book#118](https://github.com/noetl/book/pull/118), [#120](https://github.com/noetl/book/pull/120), [#121](https://github.com/noetl/book/pull/121), [#119](https://github.com/noetl/book/pull/119); tip is the #119 merge, 2:38:21 PM PT).
+- `repos/ops` `7695b1b1` → `199fa756` (current `main`; [ops#405](https://github.com/noetl/ops/pull/405) record-only STS pin, 5:13:49 PM PT).
+
+Checked and left unchanged (already in sync with the tracked branch): `repos/doctor` `52041d10` and `repos/noetl-doctor-wiki` `d508d4ea`; `repos/gateway` `574f30ae` (= tag **v3.22.2** / current `main`, not the stale v3.19.0 pin some reports still cite); `repos/ehgraph` `f200516`; `repos/signal-mesh` `b41afd63` and `repos/signal-mesh-wiki` `3580935a`; `repos/noetl.ai` `e5ce32ce`. `noetl.io` is not an ai-meta submodule. The doctor tag **v0.1.3** is `2408f015`, which is not the same SHA as doctor `main`. Owner merges. AGENTS.md is not changed.
+
 
 ## 2026-12-04 — quantum pin after #43
 
