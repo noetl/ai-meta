@@ -9,9 +9,8 @@
 > **v3.165.5** and worker **v6.19.2** (ops `7695b1b`, 2026-11-30; tip now
 > `199fa756` after record-only [ops#405](https://github.com/noetl/ops/pull/405));
 > those were not re-checked against serving pods here. Latest GitHub releases include
-> server **v4.1.3** (crate noetl-orchestrate-core **0.2.1**), cli **v9.0.0**
-> (noetl-executor **0.19.0**), tools **v6.0.2**, worker **v7.0.0**, gui **v1.12.4**,
-> gateway **v3.22.2**, catalog **v1.0.0**.
+> server **v4.2.0**, cli **v9.1.1**, tools **v6.1.0**, worker **v7.0.1**,
+> gui **v1.12.4**, gateway **v3.23.0**, catalog **v1.0.1**, ehdb **v0.16.0**.
 > Those tags are not a pod-verified prod deploy.
 >
 > **Hub:** NOETL AI Meta coordinates the 20 NoETL repo bots (hub-and-spoke) and
@@ -19,16 +18,16 @@
 > amd64 compile and test on the AMD box MS-A2; arm64 on the Mac; GitHub Actions
 > for lightweight checks only.
 >
-> **[ai-meta#608](https://github.com/noetl/ai-meta/pull/608)** is on `main`
-> (`931ee25b`, 2026-12-05 11:37:18 AM PT). Current pins: quantum `06b0f905`
-> ([#61](https://github.com/noetl/quantum/pull/61), after #60),
-> quantum-wiki `cbc716a4` (wiki sync @ `06b0f90` / #60+#61), server `5d1cd6fd`
-> ([#614](https://github.com/noetl/server/pull/614), GitHub **v4.1.3**),
-> cli `571b264b` ([#127](https://github.com/noetl/cli/pull/127), **v9.0.0**),
-> worker `00f4ed47` (**v7.0.0**),
-> tools `c4c20676` (**v6.0.2**), gui `92542560` (**v1.12.4**), ops `79811ad1`
-> ([#415](https://github.com/noetl/ops/pull/415)), e2e `9cc5dda7`, apt/homebrew-tap
-> noetl **9.0.0**, signal-mesh `82ba1aad`, catalog `e0702575` ([#28](https://github.com/noetl/catalog/pull/28), GitHub **v1.0.0**), ehgraph `45663cd5` ([#27](https://github.com/noetl/ehgraph/pull/27) digest pin, after #25–#26). Owner merges this follow-up.
+> **[ai-meta#609](https://github.com/noetl/ai-meta/pull/609)** is on `main`
+> (`49d5269a`, 2026-12-05 11:45:48 AM PT). Current pins after the t75u merge-all
+> and follow-up releases: quantum `06b0f905`, quantum-wiki `cbc716a4`, server
+> `34cd5b02` (GitHub **v4.2.0**), cli `582b329c` (**v9.1.1**, after
+> [#139](https://github.com/noetl/cli/pull/139) and [#138](https://github.com/noetl/cli/pull/138)), worker `6413662a` (**v7.0.1**),
+> tools `6c68a10e` (**v6.1.0**), gui `92542560` (**v1.12.4**), ops `eb4cb0c6`
+> ([#395](https://github.com/noetl/ops/pull/395)), e2e `9cc5dda7`, apt and homebrew-tap noetl **9.1.0**, signal-mesh `82ba1aad`, catalog
+> `756f3c6b` (**v1.0.1**), ehgraph `a1f97f1c` ([#28](https://github.com/noetl/ehgraph/pull/28)),
+> ehdb `14cc7b85` (**v0.16.0**), gateway `88e3540c` (**v3.23.0**), docs `0477d792`.
+> Owner merges this follow-up.
 >
 > The 2026-08-29 handoff at
 > [`docs/handoff/HANDOFF-2026-08-29.md`](../docs/handoff/HANDOFF-2026-08-29.md)
